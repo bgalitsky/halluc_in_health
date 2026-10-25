@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "goal-seeking-inventor"
+version = "1.0.0"
+description = "Offline compositional goal-seeking experiments with explicit source provenance"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+whitening = ["numpy>=1.23"]
+
+[project.scripts]
+goal-inventor = "goal_inventor.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["goal_inventor*"]

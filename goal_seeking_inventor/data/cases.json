@@ -1,0 +1,2346 @@
+[
+  {
+    "id": 1,
+    "title": "Centrifugal Pump Flow Optimization",
+    "target_name": "flow",
+    "unit": "% nominal",
+    "mode": "at_least",
+    "goal": 95,
+    "tolerance": 1,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "speed",
+        "low": 50,
+        "high": 105,
+        "initial": 80,
+        "unit": "% max"
+      },
+      {
+        "name": "valve",
+        "low": 0,
+        "high": 100,
+        "initial": 85,
+        "unit": "% open"
+      }
+    ],
+    "context": {
+      "suction_pressure": 95,
+      "temperature": 35
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Parallel booster path",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Suction accumulator",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Pressure energy recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Cavitation feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_detailed",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 2,
+    "title": "Heat Exchanger Temperature Control",
+    "target_name": "outlet_temp",
+    "unit": "deg C",
+    "mode": "setpoint",
+    "goal": 70,
+    "tolerance": 2,
+    "scale": 70,
+    "controls": [
+      {
+        "name": "hot_flow",
+        "low": 5,
+        "high": 20,
+        "initial": 10,
+        "unit": "kg/s"
+      },
+      {
+        "name": "cold_flow",
+        "low": 5,
+        "high": 25,
+        "initial": 15,
+        "unit": "kg/s"
+      }
+    ],
+    "context": {
+      "hot_inlet_temp": 150,
+      "cold_inlet_temp": 25,
+      "fouling": 0.0002
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Secondary exchange stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Thermal buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Waste heat recuperator",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Fouling aware feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_detailed",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 3,
+    "title": "Distillation Column Composition Control",
+    "target_name": "distillate_comp",
+    "unit": "mol%",
+    "mode": "at_least",
+    "goal": 97,
+    "tolerance": 0.5,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "reflux_ratio",
+        "low": 1,
+        "high": 5,
+        "initial": 2.5,
+        "unit": ""
+      },
+      {
+        "name": "reboiler_duty",
+        "low": 50,
+        "high": 200,
+        "initial": 100,
+        "unit": "kW"
+      },
+      {
+        "name": "condenser_duty",
+        "low": 50,
+        "high": 200,
+        "initial": 100,
+        "unit": "kW"
+      }
+    ],
+    "context": {
+      "feed_rate": 200,
+      "feed_comp": 40
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Side rectification stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Reflux accumulator",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Heat integrated reboiler",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Composition cascade feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_detailed",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 4,
+    "title": "CSTR Reactor Conversion Optimization",
+    "target_name": "conversion",
+    "unit": "%",
+    "mode": "at_least",
+    "goal": 94,
+    "tolerance": 1,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "feed_rate",
+        "low": 10,
+        "high": 100,
+        "initial": 50,
+        "unit": "L/h"
+      },
+      {
+        "name": "reactor_temp",
+        "low": 50,
+        "high": 150,
+        "initial": 80,
+        "unit": "deg C"
+      },
+      {
+        "name": "catalyst",
+        "low": 1,
+        "high": 10,
+        "initial": 5,
+        "unit": "g/L"
+      },
+      {
+        "name": "coolant_flow",
+        "low": 5,
+        "high": 50,
+        "initial": 20,
+        "unit": "L/h"
+      }
+    ],
+    "context": {
+      "inlet_conc": 1
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Second reaction stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Thermal surge buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Reactant recycle separator",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Heat release feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_detailed",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 5,
+    "title": "Wind Turbine Power Generation",
+    "target_name": "power_output",
+    "unit": "kW",
+    "mode": "at_least",
+    "goal": 1200,
+    "tolerance": 25,
+    "scale": 2000,
+    "controls": [
+      {
+        "name": "blade_pitch",
+        "low": 0,
+        "high": 30,
+        "initial": 5,
+        "unit": "deg"
+      },
+      {
+        "name": "rotor_speed",
+        "low": 5,
+        "high": 20,
+        "initial": 12,
+        "unit": "rpm"
+      },
+      {
+        "name": "yaw_angle",
+        "low": -15,
+        "high": 15,
+        "initial": 0,
+        "unit": "deg"
+      }
+    ],
+    "context": {
+      "wind_speed": 12,
+      "air_density": 1.225
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Auxiliary capture surface",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Drivetrain load buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Wake recovery stage",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Coordinated pitch and yaw sensing",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_detailed",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 6,
+    "title": "Battery Management System",
+    "target_name": "soc",
+    "unit": "%",
+    "mode": "at_least",
+    "goal": 90,
+    "tolerance": 1,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "charge_current",
+        "low": 0,
+        "high": 100,
+        "initial": 50,
+        "unit": "A"
+      }
+    ],
+    "context": {
+      "temperature": 25,
+      "age": 100,
+      "initial_soc": 60,
+      "capacity_ah": 100,
+      "hours": 0.5
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Distributed charging path",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Thermal buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Regenerative energy capture",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Cell balancing feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_detailed",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 7,
+    "title": "HVAC System Temperature Control",
+    "target_name": "zone_temp",
+    "unit": "deg C",
+    "mode": "setpoint",
+    "goal": 22,
+    "tolerance": 0.5,
+    "scale": 20,
+    "controls": [
+      {
+        "name": "supply_air_temp",
+        "low": 10,
+        "high": 25,
+        "initial": 15,
+        "unit": "deg C"
+      },
+      {
+        "name": "air_flow",
+        "low": 500,
+        "high": 5000,
+        "initial": 2000,
+        "unit": "m3/h"
+      },
+      {
+        "name": "damper",
+        "low": 0,
+        "high": 100,
+        "initial": 50,
+        "unit": "%"
+      }
+    ],
+    "context": {
+      "outside_temp": 35,
+      "occupancy": 15,
+      "humidity": 50
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Zonal cooling stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Phase change thermal buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Ventilation heat recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Occupancy feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_detailed",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 8,
+    "title": "Water Treatment Plant",
+    "target_name": "outlet_turbidity",
+    "unit": "NTU",
+    "mode": "at_most",
+    "goal": 0.3,
+    "tolerance": 0.03,
+    "scale": 5,
+    "controls": [
+      {
+        "name": "coagulant_dose",
+        "low": 5,
+        "high": 50,
+        "initial": 20,
+        "unit": "mg/L"
+      },
+      {
+        "name": "ph",
+        "low": 5,
+        "high": 9,
+        "initial": 7,
+        "unit": ""
+      },
+      {
+        "name": "filter_rate",
+        "low": 5,
+        "high": 15,
+        "initial": 10,
+        "unit": "m/h"
+      },
+      {
+        "name": "chlorine",
+        "low": 0.5,
+        "high": 5,
+        "initial": 2,
+        "unit": "mg/L"
+      }
+    ],
+    "context": {
+      "inlet_turbidity": 50
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Polishing filter stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Inlet equalization tank",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Backwash water recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Turbidity feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_detailed",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 9,
+    "title": "Solar Panel Efficiency",
+    "target_name": "power_output",
+    "unit": "W",
+    "mode": "at_least",
+    "goal": 340,
+    "tolerance": 5,
+    "scale": 400,
+    "controls": [
+      {
+        "name": "dust_factor",
+        "low": 0,
+        "high": 30,
+        "initial": 5,
+        "unit": "%"
+      }
+    ],
+    "context": {
+      "irradiance": 1000,
+      "ambient_temp": 30,
+      "wind_speed": 5
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Rear surface light capture",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Passive thermal spreader",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Cleaning water recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Temperature aware tracking feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_detailed",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 10,
+    "title": "Robotic Arm Positioning",
+    "target_name": "x_position",
+    "unit": "mm",
+    "mode": "setpoint",
+    "goal": 350,
+    "tolerance": 5,
+    "scale": 1000,
+    "controls": [
+      {
+        "name": "joint1",
+        "low": -180,
+        "high": 180,
+        "initial": 0,
+        "unit": "deg"
+      },
+      {
+        "name": "joint2",
+        "low": -90,
+        "high": 90,
+        "initial": 45,
+        "unit": "deg"
+      },
+      {
+        "name": "joint3",
+        "low": -90,
+        "high": 90,
+        "initial": -30,
+        "unit": "deg"
+      },
+      {
+        "name": "joint4",
+        "low": -180,
+        "high": 180,
+        "initial": 0,
+        "unit": "deg"
+      }
+    ],
+    "context": {
+      "payload": 5
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Auxiliary linkage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Compliant load buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Brake energy recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Vision position feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_detailed",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 11,
+    "title": "Gas Turbine",
+    "target_name": "power_output",
+    "unit": "normalized %",
+    "mode": "at_least",
+    "goal": 90,
+    "tolerance": 2,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "fuel_flow",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "air_flow",
+        "low": 0.3,
+        "high": 1,
+        "initial": 0.7,
+        "unit": ""
+      },
+      {
+        "name": "compression_ratio",
+        "low": 5,
+        "high": 20,
+        "initial": 12,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Supplemental expansion stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Combustor stabilization buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Exhaust recuperator",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Exhaust temperature feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_summary",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 12,
+    "title": "Nuclear Reactor",
+    "target_name": "neutron_flux",
+    "unit": "toy normalized units",
+    "mode": "setpoint",
+    "goal": 1,
+    "tolerance": 0.04,
+    "scale": 1,
+    "controls": [
+      {
+        "name": "control_rod_position",
+        "low": 0,
+        "high": 1,
+        "initial": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "coolant_flow",
+        "low": 0.5,
+        "high": 1.5,
+        "initial": 1,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Abstract flux shaping stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Abstract thermal buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Abstract heat recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Abstract redundant flux feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_summary",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 13,
+    "title": "Paper Mill",
+    "target_name": "paper_thickness",
+    "unit": "um",
+    "mode": "setpoint",
+    "goal": 100,
+    "tolerance": 3,
+    "scale": 150,
+    "controls": [
+      {
+        "name": "stock_flow",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      },
+      {
+        "name": "steam_pressure",
+        "low": 1,
+        "high": 5,
+        "initial": 3,
+        "unit": ""
+      },
+      {
+        "name": "speed",
+        "low": 0.3,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Secondary forming stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Stock equalization tank",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Dryer condensate recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Thickness feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_summary",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 14,
+    "title": "Cement Kiln",
+    "target_name": "clinker_quality",
+    "unit": "toy index",
+    "mode": "at_least",
+    "goal": 90,
+    "tolerance": 2,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "feed_rate",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      },
+      {
+        "name": "temperature",
+        "low": 1200,
+        "high": 1500,
+        "initial": 1400,
+        "unit": ""
+      },
+      {
+        "name": "rotation_speed",
+        "low": 0.5,
+        "high": 3,
+        "initial": 1.5,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Precalcination stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Feed homogenization buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Kiln exhaust recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Quality feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_summary",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 15,
+    "title": "Steel Furnace",
+    "target_name": "steel_temperature",
+    "unit": "deg C",
+    "mode": "setpoint",
+    "goal": 1600,
+    "tolerance": 15,
+    "scale": 1000,
+    "controls": [
+      {
+        "name": "fuel_flow",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      },
+      {
+        "name": "oxygen_flow",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      },
+      {
+        "name": "scrap_rate",
+        "low": 0.1,
+        "high": 1,
+        "initial": 0.5,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Scrap preheating stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Thermal holding buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Off gas heat recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Bath temperature feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_summary",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 16,
+    "title": "Oil Refinery",
+    "target_name": "product_yield",
+    "unit": "%",
+    "mode": "at_least",
+    "goal": 90,
+    "tolerance": 1,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "temperature",
+        "low": 300,
+        "high": 550,
+        "initial": 420,
+        "unit": ""
+      },
+      {
+        "name": "pressure",
+        "low": 1,
+        "high": 10,
+        "initial": 5,
+        "unit": ""
+      },
+      {
+        "name": "catalyst",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Secondary conversion stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Feed blending buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Unconverted feed recycle",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Product composition feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_summary",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 17,
+    "title": "Pharmaceutical",
+    "target_name": "drug_purity",
+    "unit": "%",
+    "mode": "at_least",
+    "goal": 99,
+    "tolerance": 0.1,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "reaction_time",
+        "low": 1,
+        "high": 10,
+        "initial": 5,
+        "unit": ""
+      },
+      {
+        "name": "temperature",
+        "low": 20,
+        "high": 100,
+        "initial": 60,
+        "unit": ""
+      },
+      {
+        "name": "ph",
+        "low": 4,
+        "high": 9,
+        "initial": 7,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Selective separation stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Conditioning buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Solvent recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Inline purity feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_summary",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 18,
+    "title": "Food Processing",
+    "target_name": "product_quality",
+    "unit": "toy index",
+    "mode": "at_least",
+    "goal": 92,
+    "tolerance": 1,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "temperature",
+        "low": 60,
+        "high": 180,
+        "initial": 110,
+        "unit": ""
+      },
+      {
+        "name": "time",
+        "low": 1,
+        "high": 30,
+        "initial": 12,
+        "unit": ""
+      },
+      {
+        "name": "moisture",
+        "low": 0.1,
+        "high": 0.8,
+        "initial": 0.4,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Staged conditioning",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Humidity buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Exhaust heat recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Moisture feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_summary",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 19,
+    "title": "Wastewater",
+    "target_name": "effluent_quality",
+    "unit": "toy impurity index",
+    "mode": "at_most",
+    "goal": 5,
+    "tolerance": 0.5,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "aeration",
+        "low": 0.1,
+        "high": 1,
+        "initial": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "residence_time",
+        "low": 1,
+        "high": 20,
+        "initial": 8,
+        "unit": ""
+      },
+      {
+        "name": "ph",
+        "low": 5,
+        "high": 9,
+        "initial": 7,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Polishing treatment stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Flow equalization buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Internal nutrient recycle",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Dissolved oxygen feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "document_summary",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 20,
+    "title": "Compressed Air System",
+    "target_name": "air_delivery",
+    "unit": "toy flow units",
+    "mode": "at_least",
+    "goal": 90,
+    "tolerance": 2,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "speed",
+        "low": 0.3,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      },
+      {
+        "name": "pressure",
+        "low": 4,
+        "high": 10,
+        "initial": 7,
+        "unit": ""
+      }
+    ],
+    "context": {
+      "leak_fraction": 0.15
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Parallel compressor stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Air receiver buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Expansion energy recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Leak detection feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "supplemental_not_in_document",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 21,
+    "title": "Injection Molding",
+    "target_name": "part_weight",
+    "unit": "g",
+    "mode": "setpoint",
+    "goal": 50,
+    "tolerance": 1,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "injection_pressure",
+        "low": 40,
+        "high": 120,
+        "initial": 80,
+        "unit": ""
+      },
+      {
+        "name": "melt_temperature",
+        "low": 180,
+        "high": 260,
+        "initial": 220,
+        "unit": ""
+      },
+      {
+        "name": "hold_time",
+        "low": 1,
+        "high": 12,
+        "initial": 5,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Staged packing path",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Melt pressure buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Mold heat recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Cavity pressure feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "supplemental_not_in_document",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 22,
+    "title": "Additive Manufacturing",
+    "target_name": "dimensional_error",
+    "unit": "mm",
+    "mode": "at_most",
+    "goal": 0.05,
+    "tolerance": 0.005,
+    "scale": 0.5,
+    "controls": [
+      {
+        "name": "print_speed",
+        "low": 20,
+        "high": 120,
+        "initial": 60,
+        "unit": ""
+      },
+      {
+        "name": "layer_height",
+        "low": 0.05,
+        "high": 0.4,
+        "initial": 0.2,
+        "unit": ""
+      },
+      {
+        "name": "nozzle_temperature",
+        "low": 180,
+        "high": 260,
+        "initial": 220,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Surface finishing stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Thermal enclosure buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Build heat recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Layer vision feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "supplemental_not_in_document",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 23,
+    "title": "Industrial Refrigeration",
+    "target_name": "cold_store_temperature",
+    "unit": "deg C",
+    "mode": "setpoint",
+    "goal": -18,
+    "tolerance": 1,
+    "scale": 40,
+    "controls": [
+      {
+        "name": "compressor_speed",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      },
+      {
+        "name": "expansion_valve",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      }
+    ],
+    "context": {
+      "outside_temp": 30,
+      "load": 0.6
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Two stage compression",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Cold storage buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Condenser heat recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Superheat feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "supplemental_not_in_document",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 24,
+    "title": "Desalination",
+    "target_name": "product_salinity",
+    "unit": "toy salinity units",
+    "mode": "at_most",
+    "goal": 0.5,
+    "tolerance": 0.05,
+    "scale": 10,
+    "controls": [
+      {
+        "name": "pressure",
+        "low": 30,
+        "high": 80,
+        "initial": 55,
+        "unit": ""
+      },
+      {
+        "name": "feed_flow",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      }
+    ],
+    "context": {
+      "feed_salinity": 35
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Second membrane pass",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Feed pressure buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Brine pressure recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Permeate quality feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "supplemental_not_in_document",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 25,
+    "title": "Fermentation",
+    "target_name": "product_yield",
+    "unit": "%",
+    "mode": "at_least",
+    "goal": 90,
+    "tolerance": 1,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "temperature",
+        "low": 20,
+        "high": 40,
+        "initial": 30,
+        "unit": ""
+      },
+      {
+        "name": "ph",
+        "low": 4,
+        "high": 8,
+        "initial": 6,
+        "unit": ""
+      },
+      {
+        "name": "aeration",
+        "low": 0.1,
+        "high": 1,
+        "initial": 0.5,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Staged feeding path",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Substrate buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Biomass recycle",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Dissolved oxygen feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "supplemental_not_in_document",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 26,
+    "title": "Irrigation",
+    "target_name": "soil_moisture",
+    "unit": "%",
+    "mode": "setpoint",
+    "goal": 30,
+    "tolerance": 2,
+    "scale": 60,
+    "controls": [
+      {
+        "name": "water_flow",
+        "low": 0,
+        "high": 1,
+        "initial": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "duration",
+        "low": 0.1,
+        "high": 2,
+        "initial": 1,
+        "unit": ""
+      }
+    ],
+    "context": {
+      "evaporation": 0.3,
+      "initial_moisture": 15
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Subsurface distribution stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Soil water buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Runoff recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Soil sensor feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "supplemental_not_in_document",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 27,
+    "title": "District Heating",
+    "target_name": "supply_temperature",
+    "unit": "deg C",
+    "mode": "setpoint",
+    "goal": 70,
+    "tolerance": 2,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "boiler_power",
+        "low": 0.1,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      },
+      {
+        "name": "circulation_flow",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      }
+    ],
+    "context": {
+      "return_temp": 40,
+      "heat_loss": 0.15
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Local booster stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Thermal storage tank",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Return heat recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Weather compensated feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "supplemental_not_in_document",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 28,
+    "title": "Data Center Cooling",
+    "target_name": "rack_temperature",
+    "unit": "deg C",
+    "mode": "setpoint",
+    "goal": 25,
+    "tolerance": 1,
+    "scale": 30,
+    "controls": [
+      {
+        "name": "fan_speed",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      },
+      {
+        "name": "coolant_flow",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      }
+    ],
+    "context": {
+      "it_load": 0.8,
+      "inlet_temp": 18
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Liquid cooling stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Thermal inertia buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Server heat recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Rack sensor feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "supplemental_not_in_document",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 29,
+    "title": "Conveyor Sorting",
+    "target_name": "throughput",
+    "unit": "items/min",
+    "mode": "at_least",
+    "goal": 90,
+    "tolerance": 2,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "belt_speed",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      },
+      {
+        "name": "gate_rate",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      }
+    ],
+    "context": {
+      "arrival_load": 0.9
+    },
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Parallel sorting lane",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Queue buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Recirculation path",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Vision gate feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "supplemental_not_in_document",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  },
+  {
+    "id": 30,
+    "title": "Electrolyzer",
+    "target_name": "hydrogen_rate",
+    "unit": "toy normalized units",
+    "mode": "at_least",
+    "goal": 90,
+    "tolerance": 2,
+    "scale": 100,
+    "controls": [
+      {
+        "name": "current",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      },
+      {
+        "name": "temperature",
+        "low": 40,
+        "high": 90,
+        "initial": 65,
+        "unit": ""
+      },
+      {
+        "name": "water_flow",
+        "low": 0.2,
+        "high": 1,
+        "initial": 0.6,
+        "unit": ""
+      }
+    ],
+    "context": {},
+    "mechanisms": [
+      {
+        "key": "m1",
+        "name": "Parallel cell stage",
+        "explanation": "Add a physical process stage or redistribute the process load to expand achievable performance.",
+        "gain": 0.1,
+        "risk_reduction": 0.03,
+        "energy_saving": 0.02,
+        "cost": 0.16,
+        "group": "capacity"
+      },
+      {
+        "key": "m2",
+        "name": "Water supply buffer",
+        "explanation": "Decouple fast disturbances from the process using a buffer or protection stage.",
+        "gain": 0.025,
+        "risk_reduction": 0.28,
+        "energy_saving": 0.03,
+        "cost": 0.1,
+        "group": "stabilization"
+      },
+      {
+        "key": "m3",
+        "name": "Process heat recovery",
+        "explanation": "Recover otherwise lost energy or material and feed it back through a separate path.",
+        "gain": 0.055,
+        "risk_reduction": 0.05,
+        "energy_saving": 0.24,
+        "cost": 0.12,
+        "group": "recovery"
+      },
+      {
+        "key": "m4",
+        "name": "Cell voltage feedback",
+        "explanation": "Use an additional measurement and feedback path to coordinate existing actuators.",
+        "gain": 0.04,
+        "risk_reduction": 0.15,
+        "energy_saving": 0.08,
+        "cost": 0.08,
+        "group": "feedback"
+      }
+    ],
+    "provenance": "supplemental_not_in_document",
+    "risk_limit": 1.0,
+    "cost_limit": 1.6
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "source_sha256": "52a65409c166f6f11616b34c853db2a043f3a7c1b06211c51b3f9816ab33b2ed",
+  "document_case_count": 19,
+  "missing_case_ids": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "sample_counts": {
+    "1": 13,
+    "2": 11,
+    "3": 11,
+    "4": 11,
+    "5": 11,
+    "6": 11,
+    "7": 11,
+    "8": 11,
+    "9": 11,
+    "10": 11
+  },
+  "total_sample_rows": 112,
+  "range_violations": [
+    {
+      "case_id": 1,
+      "sample_index": 10,
+      "timestamp": "10.0",
+      "field": "vibration",
+      "parameter": "Vibration",
+      "value": 17.0,
+      "declared_range": [
+        0.0,
+        15.0
+      ]
+    },
+    {
+      "case_id": 1,
+      "sample_index": 11,
+      "timestamp": "11.0",
+      "field": "vibration",
+      "parameter": "Vibration",
+      "value": 20.3,
+      "declared_range": [
+        0.0,
+        15.0
+      ]
+    },
+    {
+      "case_id": 1,
+      "sample_index": 12,
+      "timestamp": "12.0",
+      "field": "vibration",
+      "parameter": "Vibration",
+      "value": 23.8,
+      "declared_range": [
+        0.0,
+        15.0
+      ]
+    },
+    {
+      "case_id": 1,
+      "sample_index": 11,
+      "timestamp": "11.0",
+      "field": "suction_pressure",
+      "parameter": "Suction Pressure",
+      "value": 84.0,
+      "declared_range": [
+        85.0,
+        100.0
+      ]
+    },
+    {
+      "case_id": 1,
+      "sample_index": 12,
+      "timestamp": "12.0",
+      "field": "suction_pressure",
+      "parameter": "Suction Pressure",
+      "value": 83.0,
+      "declared_range": [
+        85.0,
+        100.0
+      ]
+    }
+  ],
+  "schema_warnings": [],
+  "mapping_assumption": "Parameter table rows correspond to sample columns in the same order, excluding timestamp and state.",
+  "scope": "Source consistency checks, not evidence that the supplied observations or models are physically valid."
+}

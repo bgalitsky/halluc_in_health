@@ -1,0 +1,2290 @@
+{
+  "source_filename": "Goal-Seeking Optimization - When Parameters Become Targets.docx",
+  "source_sha256": "52a65409c166f6f11616b34c853db2a043f3a7c1b06211c51b3f9816ab33b2ed",
+  "document_case_count": 19,
+  "missing_case_ids": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "title": "Centrifugal Pump Flow Optimization",
+      "provenance": "document_detailed",
+      "paragraphs": [
+        "Domain: Industrial pumping systemsTarget Parameter: Flow rate",
+        "Sample Data:",
+        "text",
+        "timestamp,speed,valve,pressure,temperature,vibration,suction_pressure,flow,efficiency,cavitation_risk,state",
+        "0.0,80.0,85.0,85.0,35.0,2.5,95.0,60.0,78.5,5.0,Normal",
+        "1.0,82.0,84.0,87.0,36.0,3.0,94.0,63.0,79.5,6.0,Normal",
+        "2.0,84.0,83.0,89.0,37.0,3.6,93.0,66.0,80.5,7.5,Normal",
+        "3.0,86.0,82.0,91.0,38.0,4.4,92.0,69.0,81.3,9.5,Normal",
+        "4.0,88.0,81.0,93.0,39.0,5.3,91.0,72.0,81.7,12.0,Normal",
+        "5.0,90.0,80.0,95.0,40.0,6.4,90.0,75.0,81.9,15.0,Normal",
+        "6.0,92.0,79.0,97.0,41.0,7.7,89.0,78.0,81.9,18.8,Normal",
+        "7.0,94.0,78.0,99.0,42.0,9.4,88.0,81.0,81.6,23.5,Warning",
+        "8.0,96.0,77.0,101.0,43.0,11.5,87.0,84.0,81.1,29.5,Warning",
+        "9.0,98.0,76.0,103.0,44.0,14.0,86.0,87.0,80.2,37.0,Critical",
+        "10.0,100.0,75.0,105.0,45.0,17.0,85.0,90.0,78.9,46.5,Critical",
+        "11.0,102.0,74.0,107.0,46.0,20.3,84.0,93.0,77.2,58.0,Critical",
+        "12.0,104.0,73.0,109.0,47.0,23.8,83.0,96.0,75.1,71.5,Fault",
+        ""
+      ],
+      "parameters": [
+        {
+          "Parameter": "Speed",
+          "Symbol": "S",
+          "Unit": "% max",
+          "Range": "50-105",
+          "Description": "Pump rotational speed"
+        },
+        {
+          "Parameter": "Valve Position",
+          "Symbol": "V",
+          "Unit": "% open",
+          "Range": "0-100",
+          "Description": "Control valve opening"
+        },
+        {
+          "Parameter": "Discharge Pressure",
+          "Symbol": "P",
+          "Unit": "% nominal",
+          "Range": "60-115",
+          "Description": "Outlet pressure"
+        },
+        {
+          "Parameter": "Temperature",
+          "Symbol": "T",
+          "Unit": "°C",
+          "Range": "20-95",
+          "Description": "Fluid temperature"
+        },
+        {
+          "Parameter": "Vibration",
+          "Symbol": "Vib",
+          "Unit": "mm/s",
+          "Range": "0-15",
+          "Description": "Vibration amplitude"
+        },
+        {
+          "Parameter": "Suction Pressure",
+          "Symbol": "Ps",
+          "Unit": "% nominal",
+          "Range": "85-100",
+          "Description": "Inlet pressure"
+        },
+        {
+          "Parameter": "Flow Rate",
+          "Symbol": "Q",
+          "Unit": "% nominal",
+          "Range": "40-105",
+          "Description": "Target parameter"
+        },
+        {
+          "Parameter": "Efficiency",
+          "Symbol": "Eff",
+          "Unit": "%",
+          "Range": "60-92",
+          "Description": "Pump efficiency"
+        },
+        {
+          "Parameter": "Cavitation Risk",
+          "Symbol": "Cav",
+          "Unit": "%",
+          "Range": "0-90",
+          "Description": "Cavitation probability"
+        }
+      ],
+      "sample_rows": [
+        {
+          "timestamp": "0.0",
+          "speed": "80.0",
+          "valve": "85.0",
+          "pressure": "85.0",
+          "temperature": "35.0",
+          "vibration": "2.5",
+          "suction_pressure": "95.0",
+          "flow": "60.0",
+          "efficiency": "78.5",
+          "cavitation_risk": "5.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "1.0",
+          "speed": "82.0",
+          "valve": "84.0",
+          "pressure": "87.0",
+          "temperature": "36.0",
+          "vibration": "3.0",
+          "suction_pressure": "94.0",
+          "flow": "63.0",
+          "efficiency": "79.5",
+          "cavitation_risk": "6.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "2.0",
+          "speed": "84.0",
+          "valve": "83.0",
+          "pressure": "89.0",
+          "temperature": "37.0",
+          "vibration": "3.6",
+          "suction_pressure": "93.0",
+          "flow": "66.0",
+          "efficiency": "80.5",
+          "cavitation_risk": "7.5",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "3.0",
+          "speed": "86.0",
+          "valve": "82.0",
+          "pressure": "91.0",
+          "temperature": "38.0",
+          "vibration": "4.4",
+          "suction_pressure": "92.0",
+          "flow": "69.0",
+          "efficiency": "81.3",
+          "cavitation_risk": "9.5",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "4.0",
+          "speed": "88.0",
+          "valve": "81.0",
+          "pressure": "93.0",
+          "temperature": "39.0",
+          "vibration": "5.3",
+          "suction_pressure": "91.0",
+          "flow": "72.0",
+          "efficiency": "81.7",
+          "cavitation_risk": "12.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "5.0",
+          "speed": "90.0",
+          "valve": "80.0",
+          "pressure": "95.0",
+          "temperature": "40.0",
+          "vibration": "6.4",
+          "suction_pressure": "90.0",
+          "flow": "75.0",
+          "efficiency": "81.9",
+          "cavitation_risk": "15.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "6.0",
+          "speed": "92.0",
+          "valve": "79.0",
+          "pressure": "97.0",
+          "temperature": "41.0",
+          "vibration": "7.7",
+          "suction_pressure": "89.0",
+          "flow": "78.0",
+          "efficiency": "81.9",
+          "cavitation_risk": "18.8",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "7.0",
+          "speed": "94.0",
+          "valve": "78.0",
+          "pressure": "99.0",
+          "temperature": "42.0",
+          "vibration": "9.4",
+          "suction_pressure": "88.0",
+          "flow": "81.0",
+          "efficiency": "81.6",
+          "cavitation_risk": "23.5",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "8.0",
+          "speed": "96.0",
+          "valve": "77.0",
+          "pressure": "101.0",
+          "temperature": "43.0",
+          "vibration": "11.5",
+          "suction_pressure": "87.0",
+          "flow": "84.0",
+          "efficiency": "81.1",
+          "cavitation_risk": "29.5",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "9.0",
+          "speed": "98.0",
+          "valve": "76.0",
+          "pressure": "103.0",
+          "temperature": "44.0",
+          "vibration": "14.0",
+          "suction_pressure": "86.0",
+          "flow": "87.0",
+          "efficiency": "80.2",
+          "cavitation_risk": "37.0",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "10.0",
+          "speed": "100.0",
+          "valve": "75.0",
+          "pressure": "105.0",
+          "temperature": "45.0",
+          "vibration": "17.0",
+          "suction_pressure": "85.0",
+          "flow": "90.0",
+          "efficiency": "78.9",
+          "cavitation_risk": "46.5",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "11.0",
+          "speed": "102.0",
+          "valve": "74.0",
+          "pressure": "107.0",
+          "temperature": "46.0",
+          "vibration": "20.3",
+          "suction_pressure": "84.0",
+          "flow": "93.0",
+          "efficiency": "77.2",
+          "cavitation_risk": "58.0",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "12.0",
+          "speed": "104.0",
+          "valve": "73.0",
+          "pressure": "109.0",
+          "temperature": "47.0",
+          "vibration": "23.8",
+          "suction_pressure": "83.0",
+          "flow": "96.0",
+          "efficiency": "75.1",
+          "cavitation_risk": "71.5",
+          "state": "Fault"
+        }
+      ],
+      "domain": "Industrial pumping systemsTarget Parameter: Flow rate"
+    },
+    {
+      "id": 2,
+      "title": "Heat Exchanger Temperature Control",
+      "provenance": "document_detailed",
+      "paragraphs": [
+        "Domain: Chemical process industryTarget Parameter: Outlet temperature",
+        "Sample Data:",
+        "text",
+        "timestamp,hot_inlet_temp,cold_inlet_temp,hot_flow,cold_flow,fouling,outlet_temp,heat_duty,pressure_drop,state",
+        "0.0,150.0,25.0,10.0,15.0,0.0002,55.0,350.0,25.0,Normal",
+        "1.0,152.0,25.5,10.2,15.3,0.00021,56.0,355.0,25.5,Normal",
+        "2.0,154.0,26.0,10.4,15.6,0.00022,57.0,360.0,26.0,Normal",
+        "3.0,156.0,26.5,10.6,15.9,0.00023,58.0,365.0,26.5,Normal",
+        "4.0,158.0,27.0,10.8,16.2,0.00025,59.0,370.0,27.0,Normal",
+        "5.0,160.0,27.5,11.0,16.5,0.00028,60.0,375.0,27.5,Warning",
+        "6.0,162.0,28.0,11.2,16.8,0.00032,61.0,380.0,28.0,Warning",
+        "7.0,164.0,28.5,11.4,17.1,0.00038,62.0,385.0,28.5,Warning",
+        "8.0,166.0,29.0,11.6,17.4,0.00045,63.0,390.0,29.0,Critical",
+        "9.0,168.0,29.5,11.8,17.7,0.00055,64.0,395.0,29.5,Critical",
+        "10.0,170.0,30.0,12.0,18.0,0.00068,65.0,400.0,30.0,Fault",
+        ""
+      ],
+      "parameters": [
+        {
+          "Parameter": "Hot Inlet Temp",
+          "Symbol": "Th_in",
+          "Unit": "°C",
+          "Range": "120-180",
+          "Description": "Hot stream inlet temperature"
+        },
+        {
+          "Parameter": "Cold Inlet Temp",
+          "Symbol": "Tc_in",
+          "Unit": "°C",
+          "Range": "20-40",
+          "Description": "Cold stream inlet temperature"
+        },
+        {
+          "Parameter": "Hot Flow Rate",
+          "Symbol": "Fh",
+          "Unit": "kg/s",
+          "Range": "5-20",
+          "Description": "Hot stream flow rate"
+        },
+        {
+          "Parameter": "Cold Flow Rate",
+          "Symbol": "Fc",
+          "Unit": "kg/s",
+          "Range": "5-25",
+          "Description": "Cold stream flow rate"
+        },
+        {
+          "Parameter": "Fouling Factor",
+          "Symbol": "Rf",
+          "Unit": "m²K/W",
+          "Range": "0-0.002",
+          "Description": "Heat transfer fouling"
+        },
+        {
+          "Parameter": "Outlet Temp",
+          "Symbol": "Tc_out",
+          "Unit": "°C",
+          "Range": "40-90",
+          "Description": "Target parameter"
+        },
+        {
+          "Parameter": "Heat Duty",
+          "Symbol": "Q",
+          "Unit": "kW",
+          "Range": "100-500",
+          "Description": "Heat transfer rate"
+        },
+        {
+          "Parameter": "Pressure Drop",
+          "Symbol": "dP",
+          "Unit": "kPa",
+          "Range": "10-80",
+          "Description": "Pressure drop"
+        }
+      ],
+      "sample_rows": [
+        {
+          "timestamp": "0.0",
+          "hot_inlet_temp": "150.0",
+          "cold_inlet_temp": "25.0",
+          "hot_flow": "10.0",
+          "cold_flow": "15.0",
+          "fouling": "0.0002",
+          "outlet_temp": "55.0",
+          "heat_duty": "350.0",
+          "pressure_drop": "25.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "1.0",
+          "hot_inlet_temp": "152.0",
+          "cold_inlet_temp": "25.5",
+          "hot_flow": "10.2",
+          "cold_flow": "15.3",
+          "fouling": "0.00021",
+          "outlet_temp": "56.0",
+          "heat_duty": "355.0",
+          "pressure_drop": "25.5",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "2.0",
+          "hot_inlet_temp": "154.0",
+          "cold_inlet_temp": "26.0",
+          "hot_flow": "10.4",
+          "cold_flow": "15.6",
+          "fouling": "0.00022",
+          "outlet_temp": "57.0",
+          "heat_duty": "360.0",
+          "pressure_drop": "26.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "3.0",
+          "hot_inlet_temp": "156.0",
+          "cold_inlet_temp": "26.5",
+          "hot_flow": "10.6",
+          "cold_flow": "15.9",
+          "fouling": "0.00023",
+          "outlet_temp": "58.0",
+          "heat_duty": "365.0",
+          "pressure_drop": "26.5",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "4.0",
+          "hot_inlet_temp": "158.0",
+          "cold_inlet_temp": "27.0",
+          "hot_flow": "10.8",
+          "cold_flow": "16.2",
+          "fouling": "0.00025",
+          "outlet_temp": "59.0",
+          "heat_duty": "370.0",
+          "pressure_drop": "27.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "5.0",
+          "hot_inlet_temp": "160.0",
+          "cold_inlet_temp": "27.5",
+          "hot_flow": "11.0",
+          "cold_flow": "16.5",
+          "fouling": "0.00028",
+          "outlet_temp": "60.0",
+          "heat_duty": "375.0",
+          "pressure_drop": "27.5",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "6.0",
+          "hot_inlet_temp": "162.0",
+          "cold_inlet_temp": "28.0",
+          "hot_flow": "11.2",
+          "cold_flow": "16.8",
+          "fouling": "0.00032",
+          "outlet_temp": "61.0",
+          "heat_duty": "380.0",
+          "pressure_drop": "28.0",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "7.0",
+          "hot_inlet_temp": "164.0",
+          "cold_inlet_temp": "28.5",
+          "hot_flow": "11.4",
+          "cold_flow": "17.1",
+          "fouling": "0.00038",
+          "outlet_temp": "62.0",
+          "heat_duty": "385.0",
+          "pressure_drop": "28.5",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "8.0",
+          "hot_inlet_temp": "166.0",
+          "cold_inlet_temp": "29.0",
+          "hot_flow": "11.6",
+          "cold_flow": "17.4",
+          "fouling": "0.00045",
+          "outlet_temp": "63.0",
+          "heat_duty": "390.0",
+          "pressure_drop": "29.0",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "9.0",
+          "hot_inlet_temp": "168.0",
+          "cold_inlet_temp": "29.5",
+          "hot_flow": "11.8",
+          "cold_flow": "17.7",
+          "fouling": "0.00055",
+          "outlet_temp": "64.0",
+          "heat_duty": "395.0",
+          "pressure_drop": "29.5",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "10.0",
+          "hot_inlet_temp": "170.0",
+          "cold_inlet_temp": "30.0",
+          "hot_flow": "12.0",
+          "cold_flow": "18.0",
+          "fouling": "0.00068",
+          "outlet_temp": "65.0",
+          "heat_duty": "400.0",
+          "pressure_drop": "30.0",
+          "state": "Fault"
+        }
+      ],
+      "domain": "Chemical process industryTarget Parameter: Outlet temperature"
+    },
+    {
+      "id": 3,
+      "title": "Distillation Column Composition Control",
+      "provenance": "document_detailed",
+      "paragraphs": [
+        "Domain: Petrochemical refiningTarget Parameter: Distillate composition",
+        "Sample Data:",
+        "text",
+        "timestamp,feed_rate,feed_comp,reflux_ratio,reboiler_duty,condenser_duty,distillate_comp,bottom_comp,pressure,state",
+        "0.0,200.0,40.0,2.5,100.0,100.0,92.0,8.0,2.0,Normal",
+        "1.0,210.0,40.5,2.6,102.0,102.0,92.5,7.8,2.05,Normal",
+        "2.0,220.0,41.0,2.7,104.0,104.0,93.0,7.5,2.1,Normal",
+        "3.0,230.0,41.5,2.8,106.0,106.0,93.5,7.2,2.15,Normal",
+        "4.0,240.0,42.0,2.9,108.0,108.0,94.0,6.8,2.2,Normal",
+        "5.0,250.0,42.5,3.0,110.0,110.0,94.5,6.5,2.25,Warning",
+        "6.0,260.0,43.0,3.2,112.0,112.0,95.0,6.2,2.3,Warning",
+        "7.0,270.0,43.5,3.4,114.0,114.0,95.5,5.8,2.35,Warning",
+        "8.0,280.0,44.0,3.6,116.0,116.0,96.0,5.5,2.4,Critical",
+        "9.0,290.0,44.5,3.8,118.0,118.0,96.5,5.2,2.45,Critical",
+        "10.0,300.0,45.0,4.0,120.0,120.0,97.0,5.0,2.5,Fault",
+        ""
+      ],
+      "parameters": [
+        {
+          "Parameter": "Feed Rate",
+          "Symbol": "F",
+          "Unit": "kg/h",
+          "Range": "100-500",
+          "Description": "Feed flow rate"
+        },
+        {
+          "Parameter": "Feed Composition",
+          "Symbol": "zF",
+          "Unit": "mol%",
+          "Range": "20-60",
+          "Description": "Light component fraction"
+        },
+        {
+          "Parameter": "Reflux Ratio",
+          "Symbol": "R",
+          "Unit": "-",
+          "Range": "1-5",
+          "Description": "Reflux ratio"
+        },
+        {
+          "Parameter": "Reboiler Duty",
+          "Symbol": "Qr",
+          "Unit": "kW",
+          "Range": "50-200",
+          "Description": "Reboiler heat input"
+        },
+        {
+          "Parameter": "Condenser Duty",
+          "Symbol": "Qc",
+          "Unit": "kW",
+          "Range": "50-200",
+          "Description": "Condenser heat removal"
+        },
+        {
+          "Parameter": "Distillate Comp",
+          "Symbol": "xD",
+          "Unit": "mol%",
+          "Range": "85-99",
+          "Description": "Target parameter"
+        },
+        {
+          "Parameter": "Bottom Comp",
+          "Symbol": "xB",
+          "Unit": "mol%",
+          "Range": "1-15",
+          "Description": "Bottom composition"
+        },
+        {
+          "Parameter": "Column Pressure",
+          "Symbol": "P",
+          "Unit": "bar",
+          "Range": "1-5",
+          "Description": "Operating pressure"
+        }
+      ],
+      "sample_rows": [
+        {
+          "timestamp": "0.0",
+          "feed_rate": "200.0",
+          "feed_comp": "40.0",
+          "reflux_ratio": "2.5",
+          "reboiler_duty": "100.0",
+          "condenser_duty": "100.0",
+          "distillate_comp": "92.0",
+          "bottom_comp": "8.0",
+          "pressure": "2.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "1.0",
+          "feed_rate": "210.0",
+          "feed_comp": "40.5",
+          "reflux_ratio": "2.6",
+          "reboiler_duty": "102.0",
+          "condenser_duty": "102.0",
+          "distillate_comp": "92.5",
+          "bottom_comp": "7.8",
+          "pressure": "2.05",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "2.0",
+          "feed_rate": "220.0",
+          "feed_comp": "41.0",
+          "reflux_ratio": "2.7",
+          "reboiler_duty": "104.0",
+          "condenser_duty": "104.0",
+          "distillate_comp": "93.0",
+          "bottom_comp": "7.5",
+          "pressure": "2.1",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "3.0",
+          "feed_rate": "230.0",
+          "feed_comp": "41.5",
+          "reflux_ratio": "2.8",
+          "reboiler_duty": "106.0",
+          "condenser_duty": "106.0",
+          "distillate_comp": "93.5",
+          "bottom_comp": "7.2",
+          "pressure": "2.15",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "4.0",
+          "feed_rate": "240.0",
+          "feed_comp": "42.0",
+          "reflux_ratio": "2.9",
+          "reboiler_duty": "108.0",
+          "condenser_duty": "108.0",
+          "distillate_comp": "94.0",
+          "bottom_comp": "6.8",
+          "pressure": "2.2",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "5.0",
+          "feed_rate": "250.0",
+          "feed_comp": "42.5",
+          "reflux_ratio": "3.0",
+          "reboiler_duty": "110.0",
+          "condenser_duty": "110.0",
+          "distillate_comp": "94.5",
+          "bottom_comp": "6.5",
+          "pressure": "2.25",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "6.0",
+          "feed_rate": "260.0",
+          "feed_comp": "43.0",
+          "reflux_ratio": "3.2",
+          "reboiler_duty": "112.0",
+          "condenser_duty": "112.0",
+          "distillate_comp": "95.0",
+          "bottom_comp": "6.2",
+          "pressure": "2.3",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "7.0",
+          "feed_rate": "270.0",
+          "feed_comp": "43.5",
+          "reflux_ratio": "3.4",
+          "reboiler_duty": "114.0",
+          "condenser_duty": "114.0",
+          "distillate_comp": "95.5",
+          "bottom_comp": "5.8",
+          "pressure": "2.35",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "8.0",
+          "feed_rate": "280.0",
+          "feed_comp": "44.0",
+          "reflux_ratio": "3.6",
+          "reboiler_duty": "116.0",
+          "condenser_duty": "116.0",
+          "distillate_comp": "96.0",
+          "bottom_comp": "5.5",
+          "pressure": "2.4",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "9.0",
+          "feed_rate": "290.0",
+          "feed_comp": "44.5",
+          "reflux_ratio": "3.8",
+          "reboiler_duty": "118.0",
+          "condenser_duty": "118.0",
+          "distillate_comp": "96.5",
+          "bottom_comp": "5.2",
+          "pressure": "2.45",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "10.0",
+          "feed_rate": "300.0",
+          "feed_comp": "45.0",
+          "reflux_ratio": "4.0",
+          "reboiler_duty": "120.0",
+          "condenser_duty": "120.0",
+          "distillate_comp": "97.0",
+          "bottom_comp": "5.0",
+          "pressure": "2.5",
+          "state": "Fault"
+        }
+      ],
+      "domain": "Petrochemical refiningTarget Parameter: Distillate composition"
+    },
+    {
+      "id": 4,
+      "title": "CSTR Reactor Conversion Optimization",
+      "provenance": "document_detailed",
+      "paragraphs": [
+        "Domain: Chemical reaction engineeringTarget Parameter: Conversion rate",
+        "Sample Data:",
+        "text",
+        "timestamp,feed_rate,inlet_conc,reactor_temp,coolant_flow,catalyst,conversion,reaction_rate,heat_gen,state",
+        "0.0,50.0,1.0,80.0,20.0,5.0,85.0,2.5,10.0,Normal",
+        "1.0,52.0,1.02,82.0,20.5,5.1,85.5,2.6,10.3,Normal",
+        "2.0,54.0,1.04,84.0,21.0,5.2,86.0,2.7,10.6,Normal",
+        "3.0,56.0,1.06,86.0,21.5,5.3,86.5,2.8,10.9,Normal",
+        "4.0,58.0,1.08,88.0,22.0,5.4,87.0,2.9,11.2,Normal",
+        "5.0,60.0,1.10,90.0,22.5,5.5,87.5,3.0,11.5,Warning",
+        "6.0,62.0,1.12,92.0,23.0,5.6,88.0,3.1,11.8,Warning",
+        "7.0,64.0,1.14,94.0,23.5,5.7,88.5,3.2,12.1,Warning",
+        "8.0,66.0,1.16,96.0,24.0,5.8,89.0,3.3,12.4,Critical",
+        "9.0,68.0,1.18,98.0,24.5,5.9,89.5,3.4,12.7,Critical",
+        "10.0,70.0,1.20,100.0,25.0,6.0,90.0,3.5,13.0,Fault",
+        ""
+      ],
+      "parameters": [
+        {
+          "Parameter": "Feed Rate",
+          "Symbol": "F",
+          "Unit": "L/h",
+          "Range": "10-100",
+          "Description": "Reactant flow rate"
+        },
+        {
+          "Parameter": "Inlet Concentration",
+          "Symbol": "CA0",
+          "Unit": "mol/L",
+          "Range": "0.5-2.0",
+          "Description": "Initial concentration"
+        },
+        {
+          "Parameter": "Reactor Temperature",
+          "Symbol": "T",
+          "Unit": "°C",
+          "Range": "50-150",
+          "Description": "Operating temperature"
+        },
+        {
+          "Parameter": "Coolant Flow",
+          "Symbol": "Fc",
+          "Unit": "L/h",
+          "Range": "5-50",
+          "Description": "Cooling water flow"
+        },
+        {
+          "Parameter": "Catalyst Loading",
+          "Symbol": "Cat",
+          "Unit": "g/L",
+          "Range": "1-10",
+          "Description": "Catalyst concentration"
+        },
+        {
+          "Parameter": "Conversion",
+          "Symbol": "X",
+          "Unit": "%",
+          "Range": "40-98",
+          "Description": "Target parameter"
+        },
+        {
+          "Parameter": "Reaction Rate",
+          "Symbol": "r",
+          "Unit": "mol/(L·h)",
+          "Range": "0.1-5",
+          "Description": "Reaction rate"
+        },
+        {
+          "Parameter": "Heat Generation",
+          "Symbol": "Qg",
+          "Unit": "kW",
+          "Range": "1-20",
+          "Description": "Heat generated"
+        }
+      ],
+      "sample_rows": [
+        {
+          "timestamp": "0.0",
+          "feed_rate": "50.0",
+          "inlet_conc": "1.0",
+          "reactor_temp": "80.0",
+          "coolant_flow": "20.0",
+          "catalyst": "5.0",
+          "conversion": "85.0",
+          "reaction_rate": "2.5",
+          "heat_gen": "10.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "1.0",
+          "feed_rate": "52.0",
+          "inlet_conc": "1.02",
+          "reactor_temp": "82.0",
+          "coolant_flow": "20.5",
+          "catalyst": "5.1",
+          "conversion": "85.5",
+          "reaction_rate": "2.6",
+          "heat_gen": "10.3",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "2.0",
+          "feed_rate": "54.0",
+          "inlet_conc": "1.04",
+          "reactor_temp": "84.0",
+          "coolant_flow": "21.0",
+          "catalyst": "5.2",
+          "conversion": "86.0",
+          "reaction_rate": "2.7",
+          "heat_gen": "10.6",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "3.0",
+          "feed_rate": "56.0",
+          "inlet_conc": "1.06",
+          "reactor_temp": "86.0",
+          "coolant_flow": "21.5",
+          "catalyst": "5.3",
+          "conversion": "86.5",
+          "reaction_rate": "2.8",
+          "heat_gen": "10.9",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "4.0",
+          "feed_rate": "58.0",
+          "inlet_conc": "1.08",
+          "reactor_temp": "88.0",
+          "coolant_flow": "22.0",
+          "catalyst": "5.4",
+          "conversion": "87.0",
+          "reaction_rate": "2.9",
+          "heat_gen": "11.2",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "5.0",
+          "feed_rate": "60.0",
+          "inlet_conc": "1.10",
+          "reactor_temp": "90.0",
+          "coolant_flow": "22.5",
+          "catalyst": "5.5",
+          "conversion": "87.5",
+          "reaction_rate": "3.0",
+          "heat_gen": "11.5",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "6.0",
+          "feed_rate": "62.0",
+          "inlet_conc": "1.12",
+          "reactor_temp": "92.0",
+          "coolant_flow": "23.0",
+          "catalyst": "5.6",
+          "conversion": "88.0",
+          "reaction_rate": "3.1",
+          "heat_gen": "11.8",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "7.0",
+          "feed_rate": "64.0",
+          "inlet_conc": "1.14",
+          "reactor_temp": "94.0",
+          "coolant_flow": "23.5",
+          "catalyst": "5.7",
+          "conversion": "88.5",
+          "reaction_rate": "3.2",
+          "heat_gen": "12.1",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "8.0",
+          "feed_rate": "66.0",
+          "inlet_conc": "1.16",
+          "reactor_temp": "96.0",
+          "coolant_flow": "24.0",
+          "catalyst": "5.8",
+          "conversion": "89.0",
+          "reaction_rate": "3.3",
+          "heat_gen": "12.4",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "9.0",
+          "feed_rate": "68.0",
+          "inlet_conc": "1.18",
+          "reactor_temp": "98.0",
+          "coolant_flow": "24.5",
+          "catalyst": "5.9",
+          "conversion": "89.5",
+          "reaction_rate": "3.4",
+          "heat_gen": "12.7",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "10.0",
+          "feed_rate": "70.0",
+          "inlet_conc": "1.20",
+          "reactor_temp": "100.0",
+          "coolant_flow": "25.0",
+          "catalyst": "6.0",
+          "conversion": "90.0",
+          "reaction_rate": "3.5",
+          "heat_gen": "13.0",
+          "state": "Fault"
+        }
+      ],
+      "domain": "Chemical reaction engineeringTarget Parameter: Conversion rate"
+    },
+    {
+      "id": 5,
+      "title": "Wind Turbine Power Generation",
+      "provenance": "document_detailed",
+      "paragraphs": [
+        "Domain: Renewable energyTarget Parameter: Power output",
+        "Sample Data:",
+        "text",
+        "timestamp,wind_speed,blade_pitch,rotor_speed,yaw_angle,air_density,power_output,torque,gen_temp,state",
+        "0.0,8.0,5.0,12.0,0.0,1.225,500.0,150.0,65.0,Normal",
+        "1.0,8.5,5.5,12.5,0.5,1.224,550.0,160.0,66.0,Normal",
+        "2.0,9.0,6.0,13.0,1.0,1.223,600.0,170.0,67.0,Normal",
+        "3.0,9.5,6.5,13.5,1.5,1.222,650.0,180.0,68.0,Normal",
+        "4.0,10.0,7.0,14.0,2.0,1.221,700.0,190.0,69.0,Normal",
+        "5.0,11.0,8.0,14.5,2.5,1.220,800.0,210.0,71.0,Warning",
+        "6.0,12.0,9.0,15.0,3.0,1.219,900.0,230.0,73.0,Warning",
+        "7.0,13.0,10.0,15.5,3.5,1.218,1000.0,250.0,75.0,Warning",
+        "8.0,14.0,11.0,16.0,4.0,1.217,1100.0,270.0,78.0,Critical",
+        "9.0,15.0,12.0,16.5,4.5,1.216,1200.0,290.0,81.0,Critical",
+        "10.0,16.0,13.0,17.0,5.0,1.215,1300.0,310.0,85.0,Fault",
+        ""
+      ],
+      "parameters": [
+        {
+          "Parameter": "Wind Speed",
+          "Symbol": "Vw",
+          "Unit": "m/s",
+          "Range": "3-25",
+          "Description": "Incoming wind speed"
+        },
+        {
+          "Parameter": "Blade Pitch",
+          "Symbol": "β",
+          "Unit": "degrees",
+          "Range": "0-30",
+          "Description": "Blade pitch angle"
+        },
+        {
+          "Parameter": "Rotor Speed",
+          "Symbol": "ω",
+          "Unit": "rpm",
+          "Range": "5-20",
+          "Description": "Rotor rotational speed"
+        },
+        {
+          "Parameter": "Yaw Angle",
+          "Symbol": "γ",
+          "Unit": "degrees",
+          "Range": "-15 to 15",
+          "Description": "Yaw misalignment"
+        },
+        {
+          "Parameter": "Air Density",
+          "Symbol": "ρ",
+          "Unit": "kg/m³",
+          "Range": "1.0-1.3",
+          "Description": "Air density"
+        },
+        {
+          "Parameter": "Power Output",
+          "Symbol": "P",
+          "Unit": "kW",
+          "Range": "0-2000",
+          "Description": "Target parameter"
+        },
+        {
+          "Parameter": "Torque",
+          "Symbol": "τ",
+          "Unit": "kN·m",
+          "Range": "0-500",
+          "Description": "Rotor torque"
+        },
+        {
+          "Parameter": "Generator Temp",
+          "Symbol": "Tgen",
+          "Unit": "°C",
+          "Range": "40-120",
+          "Description": "Generator temperature"
+        }
+      ],
+      "sample_rows": [
+        {
+          "timestamp": "0.0",
+          "wind_speed": "8.0",
+          "blade_pitch": "5.0",
+          "rotor_speed": "12.0",
+          "yaw_angle": "0.0",
+          "air_density": "1.225",
+          "power_output": "500.0",
+          "torque": "150.0",
+          "gen_temp": "65.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "1.0",
+          "wind_speed": "8.5",
+          "blade_pitch": "5.5",
+          "rotor_speed": "12.5",
+          "yaw_angle": "0.5",
+          "air_density": "1.224",
+          "power_output": "550.0",
+          "torque": "160.0",
+          "gen_temp": "66.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "2.0",
+          "wind_speed": "9.0",
+          "blade_pitch": "6.0",
+          "rotor_speed": "13.0",
+          "yaw_angle": "1.0",
+          "air_density": "1.223",
+          "power_output": "600.0",
+          "torque": "170.0",
+          "gen_temp": "67.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "3.0",
+          "wind_speed": "9.5",
+          "blade_pitch": "6.5",
+          "rotor_speed": "13.5",
+          "yaw_angle": "1.5",
+          "air_density": "1.222",
+          "power_output": "650.0",
+          "torque": "180.0",
+          "gen_temp": "68.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "4.0",
+          "wind_speed": "10.0",
+          "blade_pitch": "7.0",
+          "rotor_speed": "14.0",
+          "yaw_angle": "2.0",
+          "air_density": "1.221",
+          "power_output": "700.0",
+          "torque": "190.0",
+          "gen_temp": "69.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "5.0",
+          "wind_speed": "11.0",
+          "blade_pitch": "8.0",
+          "rotor_speed": "14.5",
+          "yaw_angle": "2.5",
+          "air_density": "1.220",
+          "power_output": "800.0",
+          "torque": "210.0",
+          "gen_temp": "71.0",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "6.0",
+          "wind_speed": "12.0",
+          "blade_pitch": "9.0",
+          "rotor_speed": "15.0",
+          "yaw_angle": "3.0",
+          "air_density": "1.219",
+          "power_output": "900.0",
+          "torque": "230.0",
+          "gen_temp": "73.0",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "7.0",
+          "wind_speed": "13.0",
+          "blade_pitch": "10.0",
+          "rotor_speed": "15.5",
+          "yaw_angle": "3.5",
+          "air_density": "1.218",
+          "power_output": "1000.0",
+          "torque": "250.0",
+          "gen_temp": "75.0",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "8.0",
+          "wind_speed": "14.0",
+          "blade_pitch": "11.0",
+          "rotor_speed": "16.0",
+          "yaw_angle": "4.0",
+          "air_density": "1.217",
+          "power_output": "1100.0",
+          "torque": "270.0",
+          "gen_temp": "78.0",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "9.0",
+          "wind_speed": "15.0",
+          "blade_pitch": "12.0",
+          "rotor_speed": "16.5",
+          "yaw_angle": "4.5",
+          "air_density": "1.216",
+          "power_output": "1200.0",
+          "torque": "290.0",
+          "gen_temp": "81.0",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "10.0",
+          "wind_speed": "16.0",
+          "blade_pitch": "13.0",
+          "rotor_speed": "17.0",
+          "yaw_angle": "5.0",
+          "air_density": "1.215",
+          "power_output": "1300.0",
+          "torque": "310.0",
+          "gen_temp": "85.0",
+          "state": "Fault"
+        }
+      ],
+      "domain": "Renewable energyTarget Parameter: Power output"
+    },
+    {
+      "id": 6,
+      "title": "Battery Management System",
+      "provenance": "document_detailed",
+      "paragraphs": [
+        "Domain: Electric vehiclesTarget Parameter: State of charge",
+        "Sample Data:",
+        "text",
+        "timestamp,charge_current,discharge_current,cell_voltage,temperature,age,soc,soh,internal_resistance,state",
+        "0.0,50.0,0.0,3.8,25.0,100.0,60.0,95.0,30.0,Normal",
+        "1.0,48.0,0.0,3.82,25.5,100.1,62.0,95.0,30.1,Normal",
+        "2.0,46.0,0.0,3.84,26.0,100.2,64.0,95.0,30.2,Normal",
+        "3.0,44.0,0.0,3.86,26.5,100.3,66.0,95.0,30.3,Normal",
+        "4.0,42.0,0.0,3.88,27.0,100.4,68.0,95.0,30.4,Normal",
+        "5.0,40.0,0.0,3.90,27.5,100.5,70.0,94.9,30.5,Warning",
+        "6.0,38.0,0.0,3.92,28.0,100.6,72.0,94.8,30.6,Warning",
+        "7.0,36.0,0.0,3.94,28.5,100.7,74.0,94.7,30.7,Warning",
+        "8.0,34.0,0.0,3.96,29.0,100.8,76.0,94.6,30.8,Critical",
+        "9.0,32.0,0.0,3.98,29.5,100.9,78.0,94.5,30.9,Critical",
+        "10.0,30.0,0.0,4.00,30.0,101.0,80.0,94.4,31.0,Fault",
+        ""
+      ],
+      "parameters": [
+        {
+          "Parameter": "Charge Current",
+          "Symbol": "Ic",
+          "Unit": "A",
+          "Range": "-100 to 100",
+          "Description": "Charging current"
+        },
+        {
+          "Parameter": "Discharge Current",
+          "Symbol": "Id",
+          "Unit": "A",
+          "Range": "0-200",
+          "Description": "Discharging current"
+        },
+        {
+          "Parameter": "Cell Voltage",
+          "Symbol": "Vcell",
+          "Unit": "V",
+          "Range": "3.0-4.2",
+          "Description": "Individual cell voltage"
+        },
+        {
+          "Parameter": "Temperature",
+          "Symbol": "T",
+          "Unit": "°C",
+          "Range": "-10 to 60",
+          "Description": "Battery temperature"
+        },
+        {
+          "Parameter": "Age",
+          "Symbol": "Age",
+          "Unit": "cycles",
+          "Range": "0-2000",
+          "Description": "Number of charge cycles"
+        },
+        {
+          "Parameter": "State of Charge",
+          "Symbol": "SOC",
+          "Unit": "%",
+          "Range": "0-100",
+          "Description": "Target parameter"
+        },
+        {
+          "Parameter": "State of Health",
+          "Symbol": "SOH",
+          "Unit": "%",
+          "Range": "70-100",
+          "Description": "Battery health"
+        },
+        {
+          "Parameter": "Internal Resistance",
+          "Symbol": "Rint",
+          "Unit": "mΩ",
+          "Range": "10-100",
+          "Description": "Internal resistance"
+        }
+      ],
+      "sample_rows": [
+        {
+          "timestamp": "0.0",
+          "charge_current": "50.0",
+          "discharge_current": "0.0",
+          "cell_voltage": "3.8",
+          "temperature": "25.0",
+          "age": "100.0",
+          "soc": "60.0",
+          "soh": "95.0",
+          "internal_resistance": "30.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "1.0",
+          "charge_current": "48.0",
+          "discharge_current": "0.0",
+          "cell_voltage": "3.82",
+          "temperature": "25.5",
+          "age": "100.1",
+          "soc": "62.0",
+          "soh": "95.0",
+          "internal_resistance": "30.1",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "2.0",
+          "charge_current": "46.0",
+          "discharge_current": "0.0",
+          "cell_voltage": "3.84",
+          "temperature": "26.0",
+          "age": "100.2",
+          "soc": "64.0",
+          "soh": "95.0",
+          "internal_resistance": "30.2",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "3.0",
+          "charge_current": "44.0",
+          "discharge_current": "0.0",
+          "cell_voltage": "3.86",
+          "temperature": "26.5",
+          "age": "100.3",
+          "soc": "66.0",
+          "soh": "95.0",
+          "internal_resistance": "30.3",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "4.0",
+          "charge_current": "42.0",
+          "discharge_current": "0.0",
+          "cell_voltage": "3.88",
+          "temperature": "27.0",
+          "age": "100.4",
+          "soc": "68.0",
+          "soh": "95.0",
+          "internal_resistance": "30.4",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "5.0",
+          "charge_current": "40.0",
+          "discharge_current": "0.0",
+          "cell_voltage": "3.90",
+          "temperature": "27.5",
+          "age": "100.5",
+          "soc": "70.0",
+          "soh": "94.9",
+          "internal_resistance": "30.5",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "6.0",
+          "charge_current": "38.0",
+          "discharge_current": "0.0",
+          "cell_voltage": "3.92",
+          "temperature": "28.0",
+          "age": "100.6",
+          "soc": "72.0",
+          "soh": "94.8",
+          "internal_resistance": "30.6",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "7.0",
+          "charge_current": "36.0",
+          "discharge_current": "0.0",
+          "cell_voltage": "3.94",
+          "temperature": "28.5",
+          "age": "100.7",
+          "soc": "74.0",
+          "soh": "94.7",
+          "internal_resistance": "30.7",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "8.0",
+          "charge_current": "34.0",
+          "discharge_current": "0.0",
+          "cell_voltage": "3.96",
+          "temperature": "29.0",
+          "age": "100.8",
+          "soc": "76.0",
+          "soh": "94.6",
+          "internal_resistance": "30.8",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "9.0",
+          "charge_current": "32.0",
+          "discharge_current": "0.0",
+          "cell_voltage": "3.98",
+          "temperature": "29.5",
+          "age": "100.9",
+          "soc": "78.0",
+          "soh": "94.5",
+          "internal_resistance": "30.9",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "10.0",
+          "charge_current": "30.0",
+          "discharge_current": "0.0",
+          "cell_voltage": "4.00",
+          "temperature": "30.0",
+          "age": "101.0",
+          "soc": "80.0",
+          "soh": "94.4",
+          "internal_resistance": "31.0",
+          "state": "Fault"
+        }
+      ],
+      "domain": "Electric vehiclesTarget Parameter: State of charge"
+    },
+    {
+      "id": 7,
+      "title": "HVAC System Temperature Control",
+      "provenance": "document_detailed",
+      "paragraphs": [
+        "Domain: Building climate controlTarget Parameter: Zone temperature",
+        "Sample Data:",
+        "text",
+        "timestamp,outside_temp,supply_air_temp,air_flow,humidity,occupancy,zone_temp,hvac_power,damper,state",
+        "0.0,30.0,15.0,2000.0,50.0,10.0,22.0,15.0,50.0,Normal",
+        "1.0,30.5,15.2,2050.0,51.0,10.5,22.1,15.5,51.0,Normal",
+        "2.0,31.0,15.4,2100.0,52.0,11.0,22.2,16.0,52.0,Normal",
+        "3.0,31.5,15.6,2150.0,53.0,11.5,22.3,16.5,53.0,Normal",
+        "4.0,32.0,15.8,2200.0,54.0,12.0,22.4,17.0,54.0,Normal",
+        "5.0,33.0,16.0,2250.0,55.0,12.5,22.5,18.0,55.0,Warning",
+        "6.0,34.0,16.2,2300.0,56.0,13.0,22.6,19.0,56.0,Warning",
+        "7.0,35.0,16.4,2350.0,57.0,13.5,22.7,20.0,57.0,Warning",
+        "8.0,36.0,16.6,2400.0,58.0,14.0,22.8,21.0,58.0,Critical",
+        "9.0,37.0,16.8,2450.0,59.0,14.5,22.9,22.0,59.0,Critical",
+        "10.0,38.0,17.0,2500.0,60.0,15.0,23.0,23.0,60.0,Fault",
+        ""
+      ],
+      "parameters": [
+        {
+          "Parameter": "Outside Temp",
+          "Symbol": "Tout",
+          "Unit": "°C",
+          "Range": "-20 to 45",
+          "Description": "Outdoor temperature"
+        },
+        {
+          "Parameter": "Supply Air Temp",
+          "Symbol": "Tsupply",
+          "Unit": "°C",
+          "Range": "10-25",
+          "Description": "Supply air temperature"
+        },
+        {
+          "Parameter": "Air Flow Rate",
+          "Symbol": "Fair",
+          "Unit": "m³/h",
+          "Range": "500-5000",
+          "Description": "Air flow rate"
+        },
+        {
+          "Parameter": "Humidity",
+          "Symbol": "RH",
+          "Unit": "%",
+          "Range": "20-80",
+          "Description": "Relative humidity"
+        },
+        {
+          "Parameter": "Occupancy",
+          "Symbol": "Occ",
+          "Unit": "persons",
+          "Range": "0-50",
+          "Description": "Number of occupants"
+        },
+        {
+          "Parameter": "Zone Temp",
+          "Symbol": "Tzone",
+          "Unit": "°C",
+          "Range": "18-28",
+          "Description": "Target parameter"
+        },
+        {
+          "Parameter": "HVAC Power",
+          "Symbol": "P",
+          "Unit": "kW",
+          "Range": "0-50",
+          "Description": "Power consumption"
+        },
+        {
+          "Parameter": "Damper Position",
+          "Symbol": "D",
+          "Unit": "%",
+          "Range": "0-100",
+          "Description": "Damper position"
+        }
+      ],
+      "sample_rows": [
+        {
+          "timestamp": "0.0",
+          "outside_temp": "30.0",
+          "supply_air_temp": "15.0",
+          "air_flow": "2000.0",
+          "humidity": "50.0",
+          "occupancy": "10.0",
+          "zone_temp": "22.0",
+          "hvac_power": "15.0",
+          "damper": "50.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "1.0",
+          "outside_temp": "30.5",
+          "supply_air_temp": "15.2",
+          "air_flow": "2050.0",
+          "humidity": "51.0",
+          "occupancy": "10.5",
+          "zone_temp": "22.1",
+          "hvac_power": "15.5",
+          "damper": "51.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "2.0",
+          "outside_temp": "31.0",
+          "supply_air_temp": "15.4",
+          "air_flow": "2100.0",
+          "humidity": "52.0",
+          "occupancy": "11.0",
+          "zone_temp": "22.2",
+          "hvac_power": "16.0",
+          "damper": "52.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "3.0",
+          "outside_temp": "31.5",
+          "supply_air_temp": "15.6",
+          "air_flow": "2150.0",
+          "humidity": "53.0",
+          "occupancy": "11.5",
+          "zone_temp": "22.3",
+          "hvac_power": "16.5",
+          "damper": "53.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "4.0",
+          "outside_temp": "32.0",
+          "supply_air_temp": "15.8",
+          "air_flow": "2200.0",
+          "humidity": "54.0",
+          "occupancy": "12.0",
+          "zone_temp": "22.4",
+          "hvac_power": "17.0",
+          "damper": "54.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "5.0",
+          "outside_temp": "33.0",
+          "supply_air_temp": "16.0",
+          "air_flow": "2250.0",
+          "humidity": "55.0",
+          "occupancy": "12.5",
+          "zone_temp": "22.5",
+          "hvac_power": "18.0",
+          "damper": "55.0",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "6.0",
+          "outside_temp": "34.0",
+          "supply_air_temp": "16.2",
+          "air_flow": "2300.0",
+          "humidity": "56.0",
+          "occupancy": "13.0",
+          "zone_temp": "22.6",
+          "hvac_power": "19.0",
+          "damper": "56.0",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "7.0",
+          "outside_temp": "35.0",
+          "supply_air_temp": "16.4",
+          "air_flow": "2350.0",
+          "humidity": "57.0",
+          "occupancy": "13.5",
+          "zone_temp": "22.7",
+          "hvac_power": "20.0",
+          "damper": "57.0",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "8.0",
+          "outside_temp": "36.0",
+          "supply_air_temp": "16.6",
+          "air_flow": "2400.0",
+          "humidity": "58.0",
+          "occupancy": "14.0",
+          "zone_temp": "22.8",
+          "hvac_power": "21.0",
+          "damper": "58.0",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "9.0",
+          "outside_temp": "37.0",
+          "supply_air_temp": "16.8",
+          "air_flow": "2450.0",
+          "humidity": "59.0",
+          "occupancy": "14.5",
+          "zone_temp": "22.9",
+          "hvac_power": "22.0",
+          "damper": "59.0",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "10.0",
+          "outside_temp": "38.0",
+          "supply_air_temp": "17.0",
+          "air_flow": "2500.0",
+          "humidity": "60.0",
+          "occupancy": "15.0",
+          "zone_temp": "23.0",
+          "hvac_power": "23.0",
+          "damper": "60.0",
+          "state": "Fault"
+        }
+      ],
+      "domain": "Building climate controlTarget Parameter: Zone temperature"
+    },
+    {
+      "id": 8,
+      "title": "Water Treatment Plant",
+      "provenance": "document_detailed",
+      "paragraphs": [
+        "Domain: Municipal water supplyTarget Parameter: Treated water quality",
+        "Sample Data:",
+        "text",
+        "timestamp,inlet_turbidity,coagulant_dose,ph,filter_rate,chlorine,outlet_turbidity,residual_chlorine,head_loss,state",
+        "0.0,50.0,20.0,7.0,10.0,2.0,1.0,0.8,2.0,Normal",
+        "1.0,52.0,20.5,7.05,10.1,2.05,1.05,0.82,2.05,Normal",
+        "2.0,54.0,21.0,7.1,10.2,2.1,1.1,0.84,2.1,Normal",
+        "3.0,56.0,21.5,7.15,10.3,2.15,1.15,0.86,2.15,Normal",
+        "4.0,58.0,22.0,7.2,10.4,2.2,1.2,0.88,2.2,Normal",
+        "5.0,60.0,23.0,7.25,10.5,2.3,1.3,0.90,2.3,Warning",
+        "6.0,62.0,24.0,7.3,10.6,2.4,1.4,0.92,2.4,Warning",
+        "7.0,64.0,25.0,7.35,10.7,2.5,1.5,0.94,2.5,Warning",
+        "8.0,66.0,26.0,7.4,10.8,2.6,1.6,0.96,2.6,Critical",
+        "9.0,68.0,27.0,7.45,10.9,2.7,1.7,0.98,2.7,Critical",
+        "10.0,70.0,28.0,7.5,11.0,2.8,1.8,1.0,2.8,Fault",
+        ""
+      ],
+      "parameters": [
+        {
+          "Parameter": "Inlet Turbidity",
+          "Symbol": "Turb_in",
+          "Unit": "NTU",
+          "Range": "1-100",
+          "Description": "Raw water turbidity"
+        },
+        {
+          "Parameter": "Coagulant Dose",
+          "Symbol": "Dose",
+          "Unit": "mg/L",
+          "Range": "5-50",
+          "Description": "Coagulant concentration"
+        },
+        {
+          "Parameter": "pH",
+          "Symbol": "pH",
+          "Unit": "-",
+          "Range": "5-9",
+          "Description": "Water pH"
+        },
+        {
+          "Parameter": "Filter Rate",
+          "Symbol": "FR",
+          "Unit": "m/h",
+          "Range": "5-15",
+          "Description": "Filtration rate"
+        },
+        {
+          "Parameter": "Chlorine Dose",
+          "Symbol": "Cl",
+          "Unit": "mg/L",
+          "Range": "0.5-5",
+          "Description": "Chlorine concentration"
+        },
+        {
+          "Parameter": "Outlet Turbidity",
+          "Symbol": "Turb_out",
+          "Unit": "NTU",
+          "Range": "0.1-5",
+          "Description": "Target parameter"
+        },
+        {
+          "Parameter": "Residual Chlorine",
+          "Symbol": "Cl_res",
+          "Unit": "mg/L",
+          "Range": "0.2-2",
+          "Description": "Residual chlorine"
+        },
+        {
+          "Parameter": "Head Loss",
+          "Symbol": "HL",
+          "Unit": "m",
+          "Range": "0.5-5",
+          "Description": "Filter head loss"
+        }
+      ],
+      "sample_rows": [
+        {
+          "timestamp": "0.0",
+          "inlet_turbidity": "50.0",
+          "coagulant_dose": "20.0",
+          "ph": "7.0",
+          "filter_rate": "10.0",
+          "chlorine": "2.0",
+          "outlet_turbidity": "1.0",
+          "residual_chlorine": "0.8",
+          "head_loss": "2.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "1.0",
+          "inlet_turbidity": "52.0",
+          "coagulant_dose": "20.5",
+          "ph": "7.05",
+          "filter_rate": "10.1",
+          "chlorine": "2.05",
+          "outlet_turbidity": "1.05",
+          "residual_chlorine": "0.82",
+          "head_loss": "2.05",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "2.0",
+          "inlet_turbidity": "54.0",
+          "coagulant_dose": "21.0",
+          "ph": "7.1",
+          "filter_rate": "10.2",
+          "chlorine": "2.1",
+          "outlet_turbidity": "1.1",
+          "residual_chlorine": "0.84",
+          "head_loss": "2.1",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "3.0",
+          "inlet_turbidity": "56.0",
+          "coagulant_dose": "21.5",
+          "ph": "7.15",
+          "filter_rate": "10.3",
+          "chlorine": "2.15",
+          "outlet_turbidity": "1.15",
+          "residual_chlorine": "0.86",
+          "head_loss": "2.15",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "4.0",
+          "inlet_turbidity": "58.0",
+          "coagulant_dose": "22.0",
+          "ph": "7.2",
+          "filter_rate": "10.4",
+          "chlorine": "2.2",
+          "outlet_turbidity": "1.2",
+          "residual_chlorine": "0.88",
+          "head_loss": "2.2",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "5.0",
+          "inlet_turbidity": "60.0",
+          "coagulant_dose": "23.0",
+          "ph": "7.25",
+          "filter_rate": "10.5",
+          "chlorine": "2.3",
+          "outlet_turbidity": "1.3",
+          "residual_chlorine": "0.90",
+          "head_loss": "2.3",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "6.0",
+          "inlet_turbidity": "62.0",
+          "coagulant_dose": "24.0",
+          "ph": "7.3",
+          "filter_rate": "10.6",
+          "chlorine": "2.4",
+          "outlet_turbidity": "1.4",
+          "residual_chlorine": "0.92",
+          "head_loss": "2.4",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "7.0",
+          "inlet_turbidity": "64.0",
+          "coagulant_dose": "25.0",
+          "ph": "7.35",
+          "filter_rate": "10.7",
+          "chlorine": "2.5",
+          "outlet_turbidity": "1.5",
+          "residual_chlorine": "0.94",
+          "head_loss": "2.5",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "8.0",
+          "inlet_turbidity": "66.0",
+          "coagulant_dose": "26.0",
+          "ph": "7.4",
+          "filter_rate": "10.8",
+          "chlorine": "2.6",
+          "outlet_turbidity": "1.6",
+          "residual_chlorine": "0.96",
+          "head_loss": "2.6",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "9.0",
+          "inlet_turbidity": "68.0",
+          "coagulant_dose": "27.0",
+          "ph": "7.45",
+          "filter_rate": "10.9",
+          "chlorine": "2.7",
+          "outlet_turbidity": "1.7",
+          "residual_chlorine": "0.98",
+          "head_loss": "2.7",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "10.0",
+          "inlet_turbidity": "70.0",
+          "coagulant_dose": "28.0",
+          "ph": "7.5",
+          "filter_rate": "11.0",
+          "chlorine": "2.8",
+          "outlet_turbidity": "1.8",
+          "residual_chlorine": "1.0",
+          "head_loss": "2.8",
+          "state": "Fault"
+        }
+      ],
+      "domain": "Municipal water supplyTarget Parameter: Treated water quality"
+    },
+    {
+      "id": 9,
+      "title": "Solar Panel Efficiency",
+      "provenance": "document_detailed",
+      "paragraphs": [
+        "Domain: Photovoltaic energyTarget Parameter: Power output",
+        "Sample Data:",
+        "text",
+        "timestamp,irradiance,cell_temp,ambient_temp,wind_speed,dust_factor,power_output,voltage,current,state",
+        "0.0,800.0,45.0,30.0,5.0,5.0,300.0,38.0,7.9,Normal",
+        "1.0,820.0,46.0,30.5,5.2,5.2,310.0,38.2,8.1,Normal",
+        "2.0,840.0,47.0,31.0,5.4,5.4,320.0,38.4,8.3,Normal",
+        "3.0,860.0,48.0,31.5,5.6,5.6,330.0,38.6,8.5,Normal",
+        "4.0,880.0,49.0,32.0,5.8,5.8,340.0,38.8,8.8,Normal",
+        "5.0,900.0,50.0,32.5,6.0,6.0,350.0,39.0,9.0,Warning",
+        "6.0,920.0,51.0,33.0,6.2,6.2,360.0,39.2,9.2,Warning",
+        "7.0,940.0,52.0,33.5,6.4,6.4,370.0,39.4,9.4,Warning",
+        "8.0,960.0,53.0,34.0,6.6,6.6,380.0,39.6,9.6,Critical",
+        "9.0,980.0,54.0,34.5,6.8,6.8,390.0,39.8,9.8,Critical",
+        "10.0,1000.0,55.0,35.0,7.0,7.0,400.0,40.0,10.0,Fault",
+        ""
+      ],
+      "parameters": [
+        {
+          "Parameter": "Irradiance",
+          "Symbol": "G",
+          "Unit": "W/m²",
+          "Range": "0-1200",
+          "Description": "Solar irradiance"
+        },
+        {
+          "Parameter": "Cell Temp",
+          "Symbol": "Tcell",
+          "Unit": "°C",
+          "Range": "20-80",
+          "Description": "Cell temperature"
+        },
+        {
+          "Parameter": "Ambient Temp",
+          "Symbol": "Tamb",
+          "Unit": "°C",
+          "Range": "10-45",
+          "Description": "Ambient temperature"
+        },
+        {
+          "Parameter": "Wind Speed",
+          "Symbol": "Vw",
+          "Unit": "m/s",
+          "Range": "0-15",
+          "Description": "Wind speed"
+        },
+        {
+          "Parameter": "Dust Factor",
+          "Symbol": "Df",
+          "Unit": "%",
+          "Range": "0-30",
+          "Description": "Dust accumulation"
+        },
+        {
+          "Parameter": "Power Output",
+          "Symbol": "P",
+          "Unit": "W",
+          "Range": "0-400",
+          "Description": "Target parameter"
+        },
+        {
+          "Parameter": "Voltage",
+          "Symbol": "V",
+          "Unit": "V",
+          "Range": "30-45",
+          "Description": "Output voltage"
+        },
+        {
+          "Parameter": "Current",
+          "Symbol": "I",
+          "Unit": "A",
+          "Range": "0-12",
+          "Description": "Output current"
+        }
+      ],
+      "sample_rows": [
+        {
+          "timestamp": "0.0",
+          "irradiance": "800.0",
+          "cell_temp": "45.0",
+          "ambient_temp": "30.0",
+          "wind_speed": "5.0",
+          "dust_factor": "5.0",
+          "power_output": "300.0",
+          "voltage": "38.0",
+          "current": "7.9",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "1.0",
+          "irradiance": "820.0",
+          "cell_temp": "46.0",
+          "ambient_temp": "30.5",
+          "wind_speed": "5.2",
+          "dust_factor": "5.2",
+          "power_output": "310.0",
+          "voltage": "38.2",
+          "current": "8.1",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "2.0",
+          "irradiance": "840.0",
+          "cell_temp": "47.0",
+          "ambient_temp": "31.0",
+          "wind_speed": "5.4",
+          "dust_factor": "5.4",
+          "power_output": "320.0",
+          "voltage": "38.4",
+          "current": "8.3",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "3.0",
+          "irradiance": "860.0",
+          "cell_temp": "48.0",
+          "ambient_temp": "31.5",
+          "wind_speed": "5.6",
+          "dust_factor": "5.6",
+          "power_output": "330.0",
+          "voltage": "38.6",
+          "current": "8.5",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "4.0",
+          "irradiance": "880.0",
+          "cell_temp": "49.0",
+          "ambient_temp": "32.0",
+          "wind_speed": "5.8",
+          "dust_factor": "5.8",
+          "power_output": "340.0",
+          "voltage": "38.8",
+          "current": "8.8",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "5.0",
+          "irradiance": "900.0",
+          "cell_temp": "50.0",
+          "ambient_temp": "32.5",
+          "wind_speed": "6.0",
+          "dust_factor": "6.0",
+          "power_output": "350.0",
+          "voltage": "39.0",
+          "current": "9.0",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "6.0",
+          "irradiance": "920.0",
+          "cell_temp": "51.0",
+          "ambient_temp": "33.0",
+          "wind_speed": "6.2",
+          "dust_factor": "6.2",
+          "power_output": "360.0",
+          "voltage": "39.2",
+          "current": "9.2",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "7.0",
+          "irradiance": "940.0",
+          "cell_temp": "52.0",
+          "ambient_temp": "33.5",
+          "wind_speed": "6.4",
+          "dust_factor": "6.4",
+          "power_output": "370.0",
+          "voltage": "39.4",
+          "current": "9.4",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "8.0",
+          "irradiance": "960.0",
+          "cell_temp": "53.0",
+          "ambient_temp": "34.0",
+          "wind_speed": "6.6",
+          "dust_factor": "6.6",
+          "power_output": "380.0",
+          "voltage": "39.6",
+          "current": "9.6",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "9.0",
+          "irradiance": "980.0",
+          "cell_temp": "54.0",
+          "ambient_temp": "34.5",
+          "wind_speed": "6.8",
+          "dust_factor": "6.8",
+          "power_output": "390.0",
+          "voltage": "39.8",
+          "current": "9.8",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "10.0",
+          "irradiance": "1000.0",
+          "cell_temp": "55.0",
+          "ambient_temp": "35.0",
+          "wind_speed": "7.0",
+          "dust_factor": "7.0",
+          "power_output": "400.0",
+          "voltage": "40.0",
+          "current": "10.0",
+          "state": "Fault"
+        }
+      ],
+      "domain": "Photovoltaic energyTarget Parameter: Power output"
+    },
+    {
+      "id": 10,
+      "title": "Robotic Arm Positioning",
+      "provenance": "document_detailed",
+      "paragraphs": [
+        "Domain: Manufacturing automationTarget Parameter: End-effector position",
+        "Sample Data:",
+        "text",
+        "timestamp,joint1,joint2,joint3,joint4,payload,x_position,y_position,z_position,state",
+        "0.0,0.0,45.0,-30.0,0.0,5.0,300.0,100.0,500.0,Normal",
+        "1.0,5.0,46.0,-31.0,2.0,5.1,305.0,102.0,505.0,Normal",
+        "2.0,10.0,47.0,-32.0,4.0,5.2,310.0,104.0,510.0,Normal",
+        "3.0,15.0,48.0,-33.0,6.0,5.3,315.0,106.0,515.0,Normal",
+        "4.0,20.0,49.0,-34.0,8.0,5.4,320.0,108.0,520.0,Normal",
+        "5.0,25.0,50.0,-35.0,10.0,5.5,325.0,110.0,525.0,Warning",
+        "6.0,30.0,51.0,-36.0,12.0,5.6,330.0,112.0,530.0,Warning",
+        "7.0,35.0,52.0,-37.0,14.0,5.7,335.0,114.0,535.0,Warning",
+        "8.0,40.0,53.0,-38.0,16.0,5.8,340.0,116.0,540.0,Critical",
+        "9.0,45.0,54.0,-39.0,18.0,5.9,345.0,118.0,545.0,Critical",
+        "10.0,50.0,55.0,-40.0,20.0,6.0,350.0,120.0,550.0,Fault",
+        ""
+      ],
+      "parameters": [
+        {
+          "Parameter": "Joint 1 Angle",
+          "Symbol": "θ1",
+          "Unit": "degrees",
+          "Range": "-180 to 180",
+          "Description": "Base joint angle"
+        },
+        {
+          "Parameter": "Joint 2 Angle",
+          "Symbol": "θ2",
+          "Unit": "degrees",
+          "Range": "-90 to 90",
+          "Description": "Shoulder joint angle"
+        },
+        {
+          "Parameter": "Joint 3 Angle",
+          "Symbol": "θ3",
+          "Unit": "degrees",
+          "Range": "-90 to 90",
+          "Description": "Elbow joint angle"
+        },
+        {
+          "Parameter": "Joint 4 Angle",
+          "Symbol": "θ4",
+          "Unit": "degrees",
+          "Range": "-180 to 180",
+          "Description": "Wrist joint angle"
+        },
+        {
+          "Parameter": "Payload",
+          "Symbol": "m",
+          "Unit": "kg",
+          "Range": "0-20",
+          "Description": "Payload mass"
+        },
+        {
+          "Parameter": "X Position",
+          "Symbol": "x",
+          "Unit": "mm",
+          "Range": "-500 to 500",
+          "Description": "Target parameter"
+        },
+        {
+          "Parameter": "Y Position",
+          "Symbol": "y",
+          "Unit": "mm",
+          "Range": "-500 to 500",
+          "Description": "End-effector Y position"
+        },
+        {
+          "Parameter": "Z Position",
+          "Symbol": "z",
+          "Unit": "mm",
+          "Range": "0-1000",
+          "Description": "End-effector Z position"
+        }
+      ],
+      "sample_rows": [
+        {
+          "timestamp": "0.0",
+          "joint1": "0.0",
+          "joint2": "45.0",
+          "joint3": "-30.0",
+          "joint4": "0.0",
+          "payload": "5.0",
+          "x_position": "300.0",
+          "y_position": "100.0",
+          "z_position": "500.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "1.0",
+          "joint1": "5.0",
+          "joint2": "46.0",
+          "joint3": "-31.0",
+          "joint4": "2.0",
+          "payload": "5.1",
+          "x_position": "305.0",
+          "y_position": "102.0",
+          "z_position": "505.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "2.0",
+          "joint1": "10.0",
+          "joint2": "47.0",
+          "joint3": "-32.0",
+          "joint4": "4.0",
+          "payload": "5.2",
+          "x_position": "310.0",
+          "y_position": "104.0",
+          "z_position": "510.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "3.0",
+          "joint1": "15.0",
+          "joint2": "48.0",
+          "joint3": "-33.0",
+          "joint4": "6.0",
+          "payload": "5.3",
+          "x_position": "315.0",
+          "y_position": "106.0",
+          "z_position": "515.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "4.0",
+          "joint1": "20.0",
+          "joint2": "49.0",
+          "joint3": "-34.0",
+          "joint4": "8.0",
+          "payload": "5.4",
+          "x_position": "320.0",
+          "y_position": "108.0",
+          "z_position": "520.0",
+          "state": "Normal"
+        },
+        {
+          "timestamp": "5.0",
+          "joint1": "25.0",
+          "joint2": "50.0",
+          "joint3": "-35.0",
+          "joint4": "10.0",
+          "payload": "5.5",
+          "x_position": "325.0",
+          "y_position": "110.0",
+          "z_position": "525.0",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "6.0",
+          "joint1": "30.0",
+          "joint2": "51.0",
+          "joint3": "-36.0",
+          "joint4": "12.0",
+          "payload": "5.6",
+          "x_position": "330.0",
+          "y_position": "112.0",
+          "z_position": "530.0",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "7.0",
+          "joint1": "35.0",
+          "joint2": "52.0",
+          "joint3": "-37.0",
+          "joint4": "14.0",
+          "payload": "5.7",
+          "x_position": "335.0",
+          "y_position": "114.0",
+          "z_position": "535.0",
+          "state": "Warning"
+        },
+        {
+          "timestamp": "8.0",
+          "joint1": "40.0",
+          "joint2": "53.0",
+          "joint3": "-38.0",
+          "joint4": "16.0",
+          "payload": "5.8",
+          "x_position": "340.0",
+          "y_position": "116.0",
+          "z_position": "540.0",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "9.0",
+          "joint1": "45.0",
+          "joint2": "54.0",
+          "joint3": "-39.0",
+          "joint4": "18.0",
+          "payload": "5.9",
+          "x_position": "345.0",
+          "y_position": "118.0",
+          "z_position": "545.0",
+          "state": "Critical"
+        },
+        {
+          "timestamp": "10.0",
+          "joint1": "50.0",
+          "joint2": "55.0",
+          "joint3": "-40.0",
+          "joint4": "20.0",
+          "payload": "6.0",
+          "x_position": "350.0",
+          "y_position": "120.0",
+          "z_position": "550.0",
+          "state": "Fault"
+        }
+      ],
+      "domain": "Manufacturing automationTarget Parameter: End-effector position"
+    },
+    {
+      "id": 11,
+      "title": "Gas Turbine",
+      "target": "Power output",
+      "inputs": "Fuel flow, air flow, compression ratio",
+      "provenance": "document_summary"
+    },
+    {
+      "id": 12,
+      "title": "Nuclear Reactor",
+      "target": "Neutron flux",
+      "inputs": "Control rod position, coolant flow",
+      "provenance": "document_summary"
+    },
+    {
+      "id": 13,
+      "title": "Paper Mill",
+      "target": "Paper thickness",
+      "inputs": "Stock flow, steam pressure, speed",
+      "provenance": "document_summary"
+    },
+    {
+      "id": 14,
+      "title": "Cement Kiln",
+      "target": "Clinker quality",
+      "inputs": "Feed rate, temperature, rotation speed",
+      "provenance": "document_summary"
+    },
+    {
+      "id": 15,
+      "title": "Steel Furnace",
+      "target": "Steel temperature",
+      "inputs": "Fuel flow, oxygen flow, scrap rate",
+      "provenance": "document_summary"
+    },
+    {
+      "id": 16,
+      "title": "Oil Refinery",
+      "target": "Product yield",
+      "inputs": "Temperature, pressure, catalyst",
+      "provenance": "document_summary"
+    },
+    {
+      "id": 17,
+      "title": "Pharmaceutical",
+      "target": "Drug purity",
+      "inputs": "Reaction time, temperature, pH",
+      "provenance": "document_summary"
+    },
+    {
+      "id": 18,
+      "title": "Food Processing",
+      "target": "Product quality",
+      "inputs": "Temperature, time, moisture",
+      "provenance": "document_summary"
+    },
+    {
+      "id": 19,
+      "title": "Wastewater",
+      "target": "Effluent quality",
+      "inputs": "Aeration, residence time, pH",
+      "provenance": "document_summary"
+    }
+  ],
+  "extracted_text": "Goal-Seeking Optimization: When Parameters Become Targets\nA Complete Guide with 30 Synthetic Datasets\n\nIntroduction: The Paradigm Shift from Prediction to Goal-Seeking\nThe Standard Paradigm and Its Limits\nFor the past decade, artificial intelligence has been dominated by a single, powerful paradigm: supervised learning. In this framework, we feed a model massive amounts of labeled data—inputs paired with correct outputs—and train it to minimize the error between its predictions and the actual targets. The model learns a function: given an input, it predicts an output.\nThis paradigm has achieved remarkable successes. It powers image recognition, language translation, medical diagnosis, and countless other applications. But it has a fundamental limitation: it is passive. The model receives inputs and produces predictions. It does not act. It does not seek goals. It does not ask: \"What must I do to make something happen?\"\nThe Inverse Problem: When Parameters Become Targets\nConsider a different kind of problem. You are an engineer managing an industrial pump. The pump is currently operating at 60% of its nominal flow rate. Your production target requires 95% flow. You need to know: What settings—speed, valve position, pressure—will achieve this target?\nThis is the inverse problem. Instead of using inputs to predict an output, you are using a desired output to find the inputs that will produce it. The parameter—in this case, the pump speed or valve position—has become the target. The question is no longer \"What will happen?\" but \"What must I do?\"\nThis shift transforms the nature of the problem:\nAspect | Supervised Learning | Inverse Goal-Seeking\nQuestion | \"What will happen?\" | \"What must I do?\"\nKnown | Inputs | Desired target\nUnknown | Output | Required inputs\nOptimization | Minimize prediction error | Find feasible input combinations\nChallenge | Overfitting | Multiple solutions, infeasibility, hallucinations\nIn the inverse setting, there may be zero, one, or many solutions. The system must navigate this space of possibilities, distinguishing genuine solutions from apparent ones that are actually infeasible. This is where abduction—reasoning to the best explanation—becomes essential.\n\nThe Proposed Framework: A Neuro-Symbolic Dialogue\nOverview\nThis article presents a neuro-symbolic framework that enables AI systems to navigate the inverse problem through a structured dialogue between four components:\nAbduction: Generating candidate paths to achieve the target\nCounter-abduction: Actively testing whether those paths can be defeated\nConcept Whitening: Translating opaque neural representations into human-understandable concepts\nNarrative Scoring: Assigning a quantitative score to each candidate path based on its coherence, feasibility, support, and novelty\nThe Three Outcomes\nThe framework classifies each candidate path into one of three categories:\nOutcome | Description | Example\nGrounded Path | A feasible, known route to the target | \"Increase pump speed to 95%\"\nInvention | A novel, previously unknown path that could work | \"Recirculate output flow to reduce cavitation\"\nHallucination | A plausible-sounding path that is actually infeasible | \"Use magnetic fields to align fluid molecules\"\nThe Role of Concept Whitening\nConcept Whitening (CW) is a technique that transforms the internal representations of a neural network so that individual neurons correspond to human-understandable concepts. Instead of the system thinking in terms of meaningless numbers, it thinks in terms of concepts like \"pump flow is decreasing,\" \"pressure is dropping,\" \"valve position is changing,\" and \"cavitation risk is elevated.\"\nThe Role of Narrative Scoring\nThe Narrative Score (NS) is a quantitative measure of how coherent, feasible, and well-supported a candidate path is. It is calculated based on four dimensions:\nDimension | Description | Range\nCoherence (C) | How well the path's steps logically follow | 0-10\nFeasibility (F) | How physically and operationally realistic the path is | 0-10\nSupport (S) | How much evidence exists for the path | 0-10\nNovelty (N) | How new and creative the path is | -5 to +5\nNarrative Score Formula:\nNS = (C + F + S) / 3 + N\nThe score allows the system to rank paths and make transparent decisions:\nNS Range | Classification\n8.0 - 15.0 | Grounded or Strong Invention\n5.0 - 7.9 | Moderate Invention (needs more evidence)\n0.0 - 4.9 | Weak Invention or Possible Hallucination\nBelow 0.0 | Hallucination\n\nThe 30 Synthetic Datasets\nDataset Design Principles\nEach synthetic dataset represents a dynamic industrial system where parameters evolve over time. The datasets are designed to capture:\nInput parameters: Controllable variables that can be adjusted\nOutput parameters: Measured outcomes that reflect system behavior\nTemporal dynamics: How parameters change over time\nFault scenarios: Conditions that deviate from normal operation\nOptimization targets: Desired values for specific parameters\nCommon Data Structure\nAll 30 datasets share a common structure:\ntext\ntimestamp, param_1, param_2, ..., param_n, target_param, system_state, fault_indicator\nEach dataset contains 1,000 time steps with realistic dynamics.\n\nDataset 1: Centrifugal Pump Flow Optimization\nDomain: Industrial pumping systemsTarget Parameter: Flow rate\nParameter | Symbol | Unit | Range | Description\nSpeed | S | % max | 50-105 | Pump rotational speed\nValve Position | V | % open | 0-100 | Control valve opening\nDischarge Pressure | P | % nominal | 60-115 | Outlet pressure\nTemperature | T | °C | 20-95 | Fluid temperature\nVibration | Vib | mm/s | 0-15 | Vibration amplitude\nSuction Pressure | Ps | % nominal | 85-100 | Inlet pressure\nFlow Rate | Q | % nominal | 40-105 | Target parameter\nEfficiency | Eff | % | 60-92 | Pump efficiency\nCavitation Risk | Cav | % | 0-90 | Cavitation probability\nSample Data:\ntext\ntimestamp,speed,valve,pressure,temperature,vibration,suction_pressure,flow,efficiency,cavitation_risk,state\n0.0,80.0,85.0,85.0,35.0,2.5,95.0,60.0,78.5,5.0,Normal\n1.0,82.0,84.0,87.0,36.0,3.0,94.0,63.0,79.5,6.0,Normal\n2.0,84.0,83.0,89.0,37.0,3.6,93.0,66.0,80.5,7.5,Normal\n3.0,86.0,82.0,91.0,38.0,4.4,92.0,69.0,81.3,9.5,Normal\n4.0,88.0,81.0,93.0,39.0,5.3,91.0,72.0,81.7,12.0,Normal\n5.0,90.0,80.0,95.0,40.0,6.4,90.0,75.0,81.9,15.0,Normal\n6.0,92.0,79.0,97.0,41.0,7.7,89.0,78.0,81.9,18.8,Normal\n7.0,94.0,78.0,99.0,42.0,9.4,88.0,81.0,81.6,23.5,Warning\n8.0,96.0,77.0,101.0,43.0,11.5,87.0,84.0,81.1,29.5,Warning\n9.0,98.0,76.0,103.0,44.0,14.0,86.0,87.0,80.2,37.0,Critical\n10.0,100.0,75.0,105.0,45.0,17.0,85.0,90.0,78.9,46.5,Critical\n11.0,102.0,74.0,107.0,46.0,20.3,84.0,93.0,77.2,58.0,Critical\n12.0,104.0,73.0,109.0,47.0,23.8,83.0,96.0,75.1,71.5,Fault\n\nDataset 2: Heat Exchanger Temperature Control\nDomain: Chemical process industryTarget Parameter: Outlet temperature\nParameter | Symbol | Unit | Range | Description\nHot Inlet Temp | Th_in | °C | 120-180 | Hot stream inlet temperature\nCold Inlet Temp | Tc_in | °C | 20-40 | Cold stream inlet temperature\nHot Flow Rate | Fh | kg/s | 5-20 | Hot stream flow rate\nCold Flow Rate | Fc | kg/s | 5-25 | Cold stream flow rate\nFouling Factor | Rf | m²K/W | 0-0.002 | Heat transfer fouling\nOutlet Temp | Tc_out | °C | 40-90 | Target parameter\nHeat Duty | Q | kW | 100-500 | Heat transfer rate\nPressure Drop | dP | kPa | 10-80 | Pressure drop\nSample Data:\ntext\ntimestamp,hot_inlet_temp,cold_inlet_temp,hot_flow,cold_flow,fouling,outlet_temp,heat_duty,pressure_drop,state\n0.0,150.0,25.0,10.0,15.0,0.0002,55.0,350.0,25.0,Normal\n1.0,152.0,25.5,10.2,15.3,0.00021,56.0,355.0,25.5,Normal\n2.0,154.0,26.0,10.4,15.6,0.00022,57.0,360.0,26.0,Normal\n3.0,156.0,26.5,10.6,15.9,0.00023,58.0,365.0,26.5,Normal\n4.0,158.0,27.0,10.8,16.2,0.00025,59.0,370.0,27.0,Normal\n5.0,160.0,27.5,11.0,16.5,0.00028,60.0,375.0,27.5,Warning\n6.0,162.0,28.0,11.2,16.8,0.00032,61.0,380.0,28.0,Warning\n7.0,164.0,28.5,11.4,17.1,0.00038,62.0,385.0,28.5,Warning\n8.0,166.0,29.0,11.6,17.4,0.00045,63.0,390.0,29.0,Critical\n9.0,168.0,29.5,11.8,17.7,0.00055,64.0,395.0,29.5,Critical\n10.0,170.0,30.0,12.0,18.0,0.00068,65.0,400.0,30.0,Fault\n\nDataset 3: Distillation Column Composition Control\nDomain: Petrochemical refiningTarget Parameter: Distillate composition\nParameter | Symbol | Unit | Range | Description\nFeed Rate | F | kg/h | 100-500 | Feed flow rate\nFeed Composition | zF | mol% | 20-60 | Light component fraction\nReflux Ratio | R | - | 1-5 | Reflux ratio\nReboiler Duty | Qr | kW | 50-200 | Reboiler heat input\nCondenser Duty | Qc | kW | 50-200 | Condenser heat removal\nDistillate Comp | xD | mol% | 85-99 | Target parameter\nBottom Comp | xB | mol% | 1-15 | Bottom composition\nColumn Pressure | P | bar | 1-5 | Operating pressure\nSample Data:\ntext\ntimestamp,feed_rate,feed_comp,reflux_ratio,reboiler_duty,condenser_duty,distillate_comp,bottom_comp,pressure,state\n0.0,200.0,40.0,2.5,100.0,100.0,92.0,8.0,2.0,Normal\n1.0,210.0,40.5,2.6,102.0,102.0,92.5,7.8,2.05,Normal\n2.0,220.0,41.0,2.7,104.0,104.0,93.0,7.5,2.1,Normal\n3.0,230.0,41.5,2.8,106.0,106.0,93.5,7.2,2.15,Normal\n4.0,240.0,42.0,2.9,108.0,108.0,94.0,6.8,2.2,Normal\n5.0,250.0,42.5,3.0,110.0,110.0,94.5,6.5,2.25,Warning\n6.0,260.0,43.0,3.2,112.0,112.0,95.0,6.2,2.3,Warning\n7.0,270.0,43.5,3.4,114.0,114.0,95.5,5.8,2.35,Warning\n8.0,280.0,44.0,3.6,116.0,116.0,96.0,5.5,2.4,Critical\n9.0,290.0,44.5,3.8,118.0,118.0,96.5,5.2,2.45,Critical\n10.0,300.0,45.0,4.0,120.0,120.0,97.0,5.0,2.5,Fault\n\nDataset 4: CSTR Reactor Conversion Optimization\nDomain: Chemical reaction engineeringTarget Parameter: Conversion rate\nParameter | Symbol | Unit | Range | Description\nFeed Rate | F | L/h | 10-100 | Reactant flow rate\nInlet Concentration | CA0 | mol/L | 0.5-2.0 | Initial concentration\nReactor Temperature | T | °C | 50-150 | Operating temperature\nCoolant Flow | Fc | L/h | 5-50 | Cooling water flow\nCatalyst Loading | Cat | g/L | 1-10 | Catalyst concentration\nConversion | X | % | 40-98 | Target parameter\nReaction Rate | r | mol/(L·h) | 0.1-5 | Reaction rate\nHeat Generation | Qg | kW | 1-20 | Heat generated\nSample Data:\ntext\ntimestamp,feed_rate,inlet_conc,reactor_temp,coolant_flow,catalyst,conversion,reaction_rate,heat_gen,state\n0.0,50.0,1.0,80.0,20.0,5.0,85.0,2.5,10.0,Normal\n1.0,52.0,1.02,82.0,20.5,5.1,85.5,2.6,10.3,Normal\n2.0,54.0,1.04,84.0,21.0,5.2,86.0,2.7,10.6,Normal\n3.0,56.0,1.06,86.0,21.5,5.3,86.5,2.8,10.9,Normal\n4.0,58.0,1.08,88.0,22.0,5.4,87.0,2.9,11.2,Normal\n5.0,60.0,1.10,90.0,22.5,5.5,87.5,3.0,11.5,Warning\n6.0,62.0,1.12,92.0,23.0,5.6,88.0,3.1,11.8,Warning\n7.0,64.0,1.14,94.0,23.5,5.7,88.5,3.2,12.1,Warning\n8.0,66.0,1.16,96.0,24.0,5.8,89.0,3.3,12.4,Critical\n9.0,68.0,1.18,98.0,24.5,5.9,89.5,3.4,12.7,Critical\n10.0,70.0,1.20,100.0,25.0,6.0,90.0,3.5,13.0,Fault\n\nDataset 5: Wind Turbine Power Generation\nDomain: Renewable energyTarget Parameter: Power output\nParameter | Symbol | Unit | Range | Description\nWind Speed | Vw | m/s | 3-25 | Incoming wind speed\nBlade Pitch | β | degrees | 0-30 | Blade pitch angle\nRotor Speed | ω | rpm | 5-20 | Rotor rotational speed\nYaw Angle | γ | degrees | -15 to 15 | Yaw misalignment\nAir Density | ρ | kg/m³ | 1.0-1.3 | Air density\nPower Output | P | kW | 0-2000 | Target parameter\nTorque | τ | kN·m | 0-500 | Rotor torque\nGenerator Temp | Tgen | °C | 40-120 | Generator temperature\nSample Data:\ntext\ntimestamp,wind_speed,blade_pitch,rotor_speed,yaw_angle,air_density,power_output,torque,gen_temp,state\n0.0,8.0,5.0,12.0,0.0,1.225,500.0,150.0,65.0,Normal\n1.0,8.5,5.5,12.5,0.5,1.224,550.0,160.0,66.0,Normal\n2.0,9.0,6.0,13.0,1.0,1.223,600.0,170.0,67.0,Normal\n3.0,9.5,6.5,13.5,1.5,1.222,650.0,180.0,68.0,Normal\n4.0,10.0,7.0,14.0,2.0,1.221,700.0,190.0,69.0,Normal\n5.0,11.0,8.0,14.5,2.5,1.220,800.0,210.0,71.0,Warning\n6.0,12.0,9.0,15.0,3.0,1.219,900.0,230.0,73.0,Warning\n7.0,13.0,10.0,15.5,3.5,1.218,1000.0,250.0,75.0,Warning\n8.0,14.0,11.0,16.0,4.0,1.217,1100.0,270.0,78.0,Critical\n9.0,15.0,12.0,16.5,4.5,1.216,1200.0,290.0,81.0,Critical\n10.0,16.0,13.0,17.0,5.0,1.215,1300.0,310.0,85.0,Fault\n\nDataset 6: Battery Management System\nDomain: Electric vehiclesTarget Parameter: State of charge\nParameter | Symbol | Unit | Range | Description\nCharge Current | Ic | A | -100 to 100 | Charging current\nDischarge Current | Id | A | 0-200 | Discharging current\nCell Voltage | Vcell | V | 3.0-4.2 | Individual cell voltage\nTemperature | T | °C | -10 to 60 | Battery temperature\nAge | Age | cycles | 0-2000 | Number of charge cycles\nState of Charge | SOC | % | 0-100 | Target parameter\nState of Health | SOH | % | 70-100 | Battery health\nInternal Resistance | Rint | mΩ | 10-100 | Internal resistance\nSample Data:\ntext\ntimestamp,charge_current,discharge_current,cell_voltage,temperature,age,soc,soh,internal_resistance,state\n0.0,50.0,0.0,3.8,25.0,100.0,60.0,95.0,30.0,Normal\n1.0,48.0,0.0,3.82,25.5,100.1,62.0,95.0,30.1,Normal\n2.0,46.0,0.0,3.84,26.0,100.2,64.0,95.0,30.2,Normal\n3.0,44.0,0.0,3.86,26.5,100.3,66.0,95.0,30.3,Normal\n4.0,42.0,0.0,3.88,27.0,100.4,68.0,95.0,30.4,Normal\n5.0,40.0,0.0,3.90,27.5,100.5,70.0,94.9,30.5,Warning\n6.0,38.0,0.0,3.92,28.0,100.6,72.0,94.8,30.6,Warning\n7.0,36.0,0.0,3.94,28.5,100.7,74.0,94.7,30.7,Warning\n8.0,34.0,0.0,3.96,29.0,100.8,76.0,94.6,30.8,Critical\n9.0,32.0,0.0,3.98,29.5,100.9,78.0,94.5,30.9,Critical\n10.0,30.0,0.0,4.00,30.0,101.0,80.0,94.4,31.0,Fault\n\nDataset 7: HVAC System Temperature Control\nDomain: Building climate controlTarget Parameter: Zone temperature\nParameter | Symbol | Unit | Range | Description\nOutside Temp | Tout | °C | -20 to 45 | Outdoor temperature\nSupply Air Temp | Tsupply | °C | 10-25 | Supply air temperature\nAir Flow Rate | Fair | m³/h | 500-5000 | Air flow rate\nHumidity | RH | % | 20-80 | Relative humidity\nOccupancy | Occ | persons | 0-50 | Number of occupants\nZone Temp | Tzone | °C | 18-28 | Target parameter\nHVAC Power | P | kW | 0-50 | Power consumption\nDamper Position | D | % | 0-100 | Damper position\nSample Data:\ntext\ntimestamp,outside_temp,supply_air_temp,air_flow,humidity,occupancy,zone_temp,hvac_power,damper,state\n0.0,30.0,15.0,2000.0,50.0,10.0,22.0,15.0,50.0,Normal\n1.0,30.5,15.2,2050.0,51.0,10.5,22.1,15.5,51.0,Normal\n2.0,31.0,15.4,2100.0,52.0,11.0,22.2,16.0,52.0,Normal\n3.0,31.5,15.6,2150.0,53.0,11.5,22.3,16.5,53.0,Normal\n4.0,32.0,15.8,2200.0,54.0,12.0,22.4,17.0,54.0,Normal\n5.0,33.0,16.0,2250.0,55.0,12.5,22.5,18.0,55.0,Warning\n6.0,34.0,16.2,2300.0,56.0,13.0,22.6,19.0,56.0,Warning\n7.0,35.0,16.4,2350.0,57.0,13.5,22.7,20.0,57.0,Warning\n8.0,36.0,16.6,2400.0,58.0,14.0,22.8,21.0,58.0,Critical\n9.0,37.0,16.8,2450.0,59.0,14.5,22.9,22.0,59.0,Critical\n10.0,38.0,17.0,2500.0,60.0,15.0,23.0,23.0,60.0,Fault\n\nDataset 8: Water Treatment Plant\nDomain: Municipal water supplyTarget Parameter: Treated water quality\nParameter | Symbol | Unit | Range | Description\nInlet Turbidity | Turb_in | NTU | 1-100 | Raw water turbidity\nCoagulant Dose | Dose | mg/L | 5-50 | Coagulant concentration\npH | pH | - | 5-9 | Water pH\nFilter Rate | FR | m/h | 5-15 | Filtration rate\nChlorine Dose | Cl | mg/L | 0.5-5 | Chlorine concentration\nOutlet Turbidity | Turb_out | NTU | 0.1-5 | Target parameter\nResidual Chlorine | Cl_res | mg/L | 0.2-2 | Residual chlorine\nHead Loss | HL | m | 0.5-5 | Filter head loss\nSample Data:\ntext\ntimestamp,inlet_turbidity,coagulant_dose,ph,filter_rate,chlorine,outlet_turbidity,residual_chlorine,head_loss,state\n0.0,50.0,20.0,7.0,10.0,2.0,1.0,0.8,2.0,Normal\n1.0,52.0,20.5,7.05,10.1,2.05,1.05,0.82,2.05,Normal\n2.0,54.0,21.0,7.1,10.2,2.1,1.1,0.84,2.1,Normal\n3.0,56.0,21.5,7.15,10.3,2.15,1.15,0.86,2.15,Normal\n4.0,58.0,22.0,7.2,10.4,2.2,1.2,0.88,2.2,Normal\n5.0,60.0,23.0,7.25,10.5,2.3,1.3,0.90,2.3,Warning\n6.0,62.0,24.0,7.3,10.6,2.4,1.4,0.92,2.4,Warning\n7.0,64.0,25.0,7.35,10.7,2.5,1.5,0.94,2.5,Warning\n8.0,66.0,26.0,7.4,10.8,2.6,1.6,0.96,2.6,Critical\n9.0,68.0,27.0,7.45,10.9,2.7,1.7,0.98,2.7,Critical\n10.0,70.0,28.0,7.5,11.0,2.8,1.8,1.0,2.8,Fault\n\nDataset 9: Solar Panel Efficiency\nDomain: Photovoltaic energyTarget Parameter: Power output\nParameter | Symbol | Unit | Range | Description\nIrradiance | G | W/m² | 0-1200 | Solar irradiance\nCell Temp | Tcell | °C | 20-80 | Cell temperature\nAmbient Temp | Tamb | °C | 10-45 | Ambient temperature\nWind Speed | Vw | m/s | 0-15 | Wind speed\nDust Factor | Df | % | 0-30 | Dust accumulation\nPower Output | P | W | 0-400 | Target parameter\nVoltage | V | V | 30-45 | Output voltage\nCurrent | I | A | 0-12 | Output current\nSample Data:\ntext\ntimestamp,irradiance,cell_temp,ambient_temp,wind_speed,dust_factor,power_output,voltage,current,state\n0.0,800.0,45.0,30.0,5.0,5.0,300.0,38.0,7.9,Normal\n1.0,820.0,46.0,30.5,5.2,5.2,310.0,38.2,8.1,Normal\n2.0,840.0,47.0,31.0,5.4,5.4,320.0,38.4,8.3,Normal\n3.0,860.0,48.0,31.5,5.6,5.6,330.0,38.6,8.5,Normal\n4.0,880.0,49.0,32.0,5.8,5.8,340.0,38.8,8.8,Normal\n5.0,900.0,50.0,32.5,6.0,6.0,350.0,39.0,9.0,Warning\n6.0,920.0,51.0,33.0,6.2,6.2,360.0,39.2,9.2,Warning\n7.0,940.0,52.0,33.5,6.4,6.4,370.0,39.4,9.4,Warning\n8.0,960.0,53.0,34.0,6.6,6.6,380.0,39.6,9.6,Critical\n9.0,980.0,54.0,34.5,6.8,6.8,390.0,39.8,9.8,Critical\n10.0,1000.0,55.0,35.0,7.0,7.0,400.0,40.0,10.0,Fault\n\nDataset 10: Robotic Arm Positioning\nDomain: Manufacturing automationTarget Parameter: End-effector position\nParameter | Symbol | Unit | Range | Description\nJoint 1 Angle | θ1 | degrees | -180 to 180 | Base joint angle\nJoint 2 Angle | θ2 | degrees | -90 to 90 | Shoulder joint angle\nJoint 3 Angle | θ3 | degrees | -90 to 90 | Elbow joint angle\nJoint 4 Angle | θ4 | degrees | -180 to 180 | Wrist joint angle\nPayload | m | kg | 0-20 | Payload mass\nX Position | x | mm | -500 to 500 | Target parameter\nY Position | y | mm | -500 to 500 | End-effector Y position\nZ Position | z | mm | 0-1000 | End-effector Z position\nSample Data:\ntext\ntimestamp,joint1,joint2,joint3,joint4,payload,x_position,y_position,z_position,state\n0.0,0.0,45.0,-30.0,0.0,5.0,300.0,100.0,500.0,Normal\n1.0,5.0,46.0,-31.0,2.0,5.1,305.0,102.0,505.0,Normal\n2.0,10.0,47.0,-32.0,4.0,5.2,310.0,104.0,510.0,Normal\n3.0,15.0,48.0,-33.0,6.0,5.3,315.0,106.0,515.0,Normal\n4.0,20.0,49.0,-34.0,8.0,5.4,320.0,108.0,520.0,Normal\n5.0,25.0,50.0,-35.0,10.0,5.5,325.0,110.0,525.0,Warning\n6.0,30.0,51.0,-36.0,12.0,5.6,330.0,112.0,530.0,Warning\n7.0,35.0,52.0,-37.0,14.0,5.7,335.0,114.0,535.0,Warning\n8.0,40.0,53.0,-38.0,16.0,5.8,340.0,116.0,540.0,Critical\n9.0,45.0,54.0,-39.0,18.0,5.9,345.0,118.0,545.0,Critical\n10.0,50.0,55.0,-40.0,20.0,6.0,350.0,120.0,550.0,Fault\n\nDatasets 11-30: Summary Table\n# | Domain | Target Parameter | Key Input Parameters\n11 | Gas Turbine | Power output | Fuel flow, air flow, compression ratio\n12 | Nuclear Reactor | Neutron flux | Control rod position, coolant flow\n13 | Paper Mill | Paper thickness | Stock flow, steam pressure, speed\n14 | Cement Kiln | Clinker quality | Feed rate, temperature, rotation speed\n15 | Steel Furnace | Steel temperature | Fuel flow, oxygen flow, scrap rate\n16 | Oil Refinery | Product yield | Temperature, pressure, catalyst\n17 | Pharmaceutical | Drug purity | Reaction time, temperature, pH\n18 | Food Processing | Product quality | Temperature, time, moisture\n19 | Wastewater | Effluent quality | Aeration, residence time, pH\n"
+}

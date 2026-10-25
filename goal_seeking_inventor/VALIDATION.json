@@ -1,0 +1,27 @@
+{
+  "unit_tests_passed": 15,
+  "total_cases_executed": 30,
+  "architectures_searched": 450,
+  "scenarios_per_candidate": 29,
+  "cases_with_qualifying_invention_candidates": 27,
+  "cases_without_qualifying_candidates": [
+    2,
+    11,
+    23
+  ],
+  "synthetic_dataset_files": 30,
+  "rows_per_dataset": 1000,
+  "source_cases": 19,
+  "source_sample_rows": 112,
+  "source_range_violations": 5,
+  "checks": [
+    "all statuses agree with hard feasibility checks",
+    "all selected controls lie within bounds",
+    "all scores satisfy the document formula",
+    "passing candidates contain no counterexamples",
+    "all generated datasets contain exactly 1000 rows and explicit synthetic flags",
+    "one-command run_demo.py executes from another working directory"
+  ],
+  "python": "3.12.14",
+  "evidence_scope": "Uncalibrated synthetic models only; no real-world or external novelty validation"
+}
