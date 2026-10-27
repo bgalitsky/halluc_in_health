@@ -44,17 +44,3 @@ python tests/test_eval.py
 
 Input formats are documented in `hall2invent_eval/records.py`. The synthetic `data/` folder contains a worked example of every file.
 
-## What the audit of reported values found
-
-`check-reported` runs these checks without any study data:
-- **Passes:** all arithmetic in Section 14, the relative-change percentages, and Section 10.1, which reproduces exactly.
-- **Table 7 CIs too narrow:** several confidence intervals are narrower than a question-level binary endpoint allows at N_H = 642. Examples are HIY 0.46 [0.43, 0.49] and repair success 0.52, 0.45 and 0.41.
-- **Table 9 repeats Table 7:** Table 9 (chemical, N_H = 295) repeats Table 7 cell for cell, even though its intervals should be about 1.5× wider.
-- **Tables 10 and 11 repeat Table 8.**
-- **Unsafe-promotion denominator:** Eq. 26 uses 850, but the Table 11 note uses 389.
-- **Brier/AUROC:** a Brier score of 0.038 with AUROC 0.89 is attainable only at a failure prevalence of about 5% or less. Here prevalence means the share of traces labelled as failures, and the check assumes a calibrated binormal model.
-- **Detection F1 unit:** in the public ledger generator, TP + FN = 842 (the error-span count) for every method. That generator therefore computes span-level F1, whereas the paper defines character-level F1.
-
-## Limits
-
-The synthetic generator only exercises the code; its numbers are not study results. Reproducing Tables 7–12 requires the observed per-question records, together with the source-to-study lookup that the paper says is not public.
