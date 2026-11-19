@@ -1,0 +1,7 @@
+{"id": "c1", "case": "jar", "claim": "belief(karen,jar,3,tea,lookback(e1))"}
+{"id": "c2", "case": "jar", "claim": "belief(karen,jar,3,coffee,world)"}
+{"id": "c3", "case": "jar", "claim": "knows(karen,jar,3,tea,belief)"}
+{"id": "c4", "case": "valve_hn", "claim": "revised(carlos,water_valve,1,10,replace(open),abduce(open))"}
+{"id": "c5", "case": "jar", "claim": "revised(karen,jar,3,4,replace(coffee),testimony(max))"}
+{"id": "c6", "case": "anamur", "claim": "motive(advise_oil_free,face_saving,categorical,[])"}
+{"id": "c7", "case": "anamur", "claim": "motive(advise_oil_free,face_saving,possible,[])"}
