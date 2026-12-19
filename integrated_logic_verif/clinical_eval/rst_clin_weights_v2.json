@@ -1,0 +1,12 @@
+{
+  "Cause": [0.71, 0.29],
+  "Effect": [0.76, 0.24],
+  "Condition": [0.58, 0.42],
+  "Contrast": [0.64, 0.36],
+  "Elaboration": [0.74, 0.26],
+  "Concession": [0.73, 0.27],
+  "Background": [0.86, 0.14],
+  "Enablement": [0.75, 0.25],
+  "Evidence": [0.66, 0.34],
+  "Evaluation": [0.62, 0.38]
+}
