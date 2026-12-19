@@ -1,0 +1,161 @@
+{
+  "dictionary_version": "v2.1",
+  "release_tag": "v2.1.0-clin",
+  "domain": "clinical_oncology_and_autoimmune",
+  "time_reference": "days_relative_to_index_consultation",
+  "argument_types": {
+    "PatientId": "atom (e.g., p1)",
+    "Biomarker": "atom (egfr_exon19_deletion, her2_ihc_2plus, her2_fish_positive, pdl1_high, braf_v600e, ana_positive, anti_dsdna)",
+    "Drug": "atom (osimertinib, cisplatin, pembrolizumab, trastuzumab, methotrexate)",
+    "Condition": "atom (nsclc, breast_carcinoma, sle, rheumatoid_arthritis, bacterial_pneumonia, gout)",
+    "Site": "atom (lung, liver, bone, cns, lymph_node, joint, kidney)",
+    "NumericValue": "number",
+    "Unit": "atom (mg_dl, ml_min, u_l, mm, percent, celsius)"
+  },
+  "predicates": {
+    "symptom_present": {
+      "arity": 2,
+      "args": ["PatientId", "atom"],
+      "negative_counterpart": "no_symptom_present",
+      "entity_type": "symptom",
+      "requires_time": true,
+      "description": "Patient exhibits a documented clinical symptom within the specified time interval."
+    },
+    "no_symptom_present": {
+      "arity": 2,
+      "args": ["PatientId", "atom"],
+      "positive_counterpart": "symptom_present",
+      "entity_type": "symptom",
+      "requires_time": true,
+      "description": "Explicit negative assertion that a symptom is absent (e.g., no fever on day 2)."
+    },
+    "fever": {
+      "arity": 1,
+      "args": ["PatientId"],
+      "negative_counterpart": "no_fever",
+      "entity_type": "symptom",
+      "requires_time": true,
+      "description": "Documented pyrexia (>= 38.0 C) during the specified interval."
+    },
+    "no_fever": {
+      "arity": 1,
+      "args": ["PatientId"],
+      "positive_counterpart": "fever",
+      "entity_type": "symptom",
+      "requires_time": true,
+      "description": "Explicitly documented afebrile status during the specified interval."
+    },
+    "active_diagnosis": {
+      "arity": 2,
+      "args": ["PatientId", "Condition"],
+      "negative_counterpart": "ruled_out_diagnosis",
+      "entity_type": "diagnosis",
+      "requires_time": true,
+      "description": "Confirmed active diagnosis at the specified time interval."
+    },
+    "historical_remission": {
+      "arity": 2,
+      "args": ["PatientId", "Condition"],
+      "entity_type": "temporal_marker",
+      "requires_time": true,
+      "description": "Prior malignancy or autoimmune condition documented in complete remission; cannot satisfy active_diagnosis without relapse evidence."
+    },
+    "ruled_out_diagnosis": {
+      "arity": 2,
+      "args": ["PatientId", "Condition"],
+      "positive_counterpart": "active_diagnosis",
+      "entity_type": "diagnosis",
+      "requires_time": true,
+      "description": "Diagnosis explicitly excluded by pathology, imaging, or autoantibody criteria."
+    },
+    "biomarker_status": {
+      "arity": 3,
+      "args": ["PatientId", "Biomarker", "atom"],
+      "entity_type": "lab_finding",
+      "requires_time": true,
+      "allowed_values_arg3": ["positive", "negative", "equivocal", "pending"],
+      "description": "Molecular, immunohistochemical, or serologic assay result."
+    },
+    "lab_measurement": {
+      "arity": 4,
+      "args": ["PatientId", "atom", "NumericValue", "Unit"],
+      "entity_type": "lab_finding",
+      "requires_time": true,
+      "description": "Quantitative laboratory measurement (e.g., egfr_renal, crp, wbc, creatinine)."
+    },
+    "crp_elevated": {
+      "arity": 1,
+      "args": ["PatientId"],
+      "entity_type": "lab_finding",
+      "requires_time": true,
+      "description": "C-reactive protein above institutional upper limit of normal."
+    },
+    "imaging_finding": {
+      "arity": 3,
+      "args": ["PatientId", "Site", "atom"],
+      "entity_type": "lab_finding",
+      "requires_time": true,
+      "description": "Radiologic observation localized to an anatomical site (used for spatial compatibility checks)."
+    },
+    "biopsy_confirmed": {
+      "arity": 3,
+      "args": ["PatientId", "Site", "atom"],
+      "entity_type": "diagnosis",
+      "requires_time": true,
+      "description": "Histopathologic finding at a specified anatomical site."
+    },
+    "immunosuppressed": {
+      "arity": 1,
+      "args": ["PatientId"],
+      "entity_type": "diagnosis",
+      "requires_time": true,
+      "description": "Active systemic immunosuppression due to cytotoxic therapy, corticosteroids, or hematologic malignancy."
+    },
+    "prior_surgery": {
+      "arity": 2,
+      "args": ["PatientId", "Site"],
+      "entity_type": "temporal_marker",
+      "requires_time": true,
+      "description": "Surgical intervention at an anatomical site; post-op complications require u_surgery < l_complication."
+    },
+    "medication_recommended": {
+      "arity": 2,
+      "args": ["PatientId", "Drug"],
+      "entity_type": "medication",
+      "requires_time": false,
+      "description": "Therapeutic agent proposed by the candidate clinical recommendation."
+    },
+    "contraindication_present": {
+      "arity": 3,
+      "args": ["PatientId", "Drug", "atom"],
+      "entity_type": "medication",
+      "requires_time": true,
+      "arg_role_default": "exception",
+      "description": "Documented clinical or organ-function contraindication (e.g., renal_insufficiency for cisplatin) defeating medication_recommended."
+    },
+    "diagnosis_valid": {
+      "arity": 0,
+      "args": [],
+      "entity_type": "diagnosis",
+      "requires_time": false,
+      "description": "Top-level verification goal evaluated by the multi-profile LLP interpreter."
+    }
+  },
+  "integrity_constraints": [
+    {
+      "id": "IC_MUTUAL_EXCLUSION_FEVER",
+      "description": "A patient cannot simultaneously have fever(P) and no_fever(P) over overlapping time intervals.",
+      "incompatible_pair": ["fever(P)", "no_fever(P)"]
+    },
+    {
+      "id": "IC_REMISSION_NOT_ACTIVE",
+      "description": "historical_remission(P, C) without subsequent biopsy_confirmed or imaging progression blocks active_diagnosis(P, C).",
+      "incompatible_pair": ["historical_remission(P, C)", "active_diagnosis(P, C)"]
+    },
+    {
+      "id": "IC_DRUG_CONTRAINDICATION",
+      "description": "contraindication_present(P, D, Reason) defeats medication_recommended(P, D) under the argumentation profile.",
+      "incompatible_pair": ["medication_recommended(P, D)", "contraindication_present(P, D, _)"]
+    }
+  ]
+}
