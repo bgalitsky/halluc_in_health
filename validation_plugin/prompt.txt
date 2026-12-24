@@ -1,0 +1,1 @@
+take the first paragraph of text and logically validate it based on attached prolog file. Replace domain specific ontology with the one derived for the first paragraph. Make it for download so I can run it in my swipl environment to validate the answer
